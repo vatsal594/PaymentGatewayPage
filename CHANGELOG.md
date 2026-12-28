@@ -1,6 +1,7 @@
 # Changelog
 
 ## 28 December 2026
+- **Design v2 (approved):** bank transfer card in the darker ResellerClub purple, logo strip and section menu separated, clearer steps with icons and arrows, and a help bar with a contact button.
 - **Review option:** choosing Cards or Table now scrolls to the fees section.
 - **Live link:** the mockup is published with GitHub Pages as a single page. Links to other pages are off.
 - **Audit:** corrected the US PayPal statement name, the account cost answer and the GST wording, and removed SSL page leftovers. See `CONTENT-CHECK.md`.
