@@ -16,6 +16,10 @@ Checked on 28 December 2026 against the India and Global Payment Methods pages a
 - WebMoney: removed "Shown at checkout"; the old page gives no statement name
 - Removed "Every way to pay", because some countries have extra methods
 - FAQ: removed an unsupported explanation about gateway partner names
+- PayPal in the United States: the statement name is written as one word, NewFoldResellerClub
+- FAQ: "Do I need to pay to create an account?" now mentions the first deposit
+- Bank transfer fee: reads "per transaction (+ 18% GST)", as on the old page
+- Page description and preview tags: removed leftovers from the SSL page
 
 ## Left out on purpose
 - Full bank account details
@@ -26,5 +30,7 @@ Checked on 28 December 2026 against the India and Global Payment Methods pages a
 ## To confirm before launch
 - All methods, fees and statement names
 - How resellers get the wire transfer bank details
-- Credit time for wire transfers
+- Wire transfer fee ($15) and credit time (5 working days). The old page shows these for the US, Europe, Brazil, China and Sudan, but shows no fee or time for all other countries
+- Credit card fee in India: the Program FAQ says 2.2%, but the Payment Methods page lists 2.2% (CCAvenue), 2.5% (PayU) and 2.7% + ₹6 (Pay.pw)
+- Whether Pay.pw has its own statement name in the United States. The old page does not list one
 - Program FAQ facts: fee deduction, no time limit, Pending Execution

@@ -15,7 +15,7 @@ HERO = {
 FEES_LEAD = 'Each method has its own transaction fee. For card and PayPal payments, the fee is deducted before the funds reach your balance.'
 
 # Left card: bank transfer
-FEATURE_IN = {'tag': 'Lowest fee', 'title': 'IMPS, RTGS or NEFT', 'fee': '0.02%', 'fee_note': '+ 18% GST per transaction',
+FEATURE_IN = {'tag': 'Lowest fee', 'title': 'IMPS, RTGS or NEFT', 'fee': '0.02%', 'fee_note': 'per transaction (+ 18% GST)',
               'points': ['Pay into your own virtual account', 'No ticket needed for a receipt', 'IMPS works 24 hours a day, 365 days a year'], 'link': 'See how it works'}
 FEATURE_GL = {'tag': 'US dollars', 'title': 'Wire transfer', 'fee': '$15', 'fee_note': 'per transfer',
               'points': ['Pay in US dollars from your bank', 'Raise a billing ticket after you pay', 'Credited within 5 working days' + Q], 'link': 'See how it works'}
@@ -29,7 +29,7 @@ METHODS_IN = [
 ]
 METHODS_GL = [
     ('Pay.pw', [('Debit card', '2.7% + 10¢'), ('Credit card', '2.7% + 10¢')], ['Visa', 'Mastercard', 'American Express', 'Discover'], 'EIG*ResellerClub'),
-    ('PayPal', [('Most countries', '2.9% + 25¢'), ('United States', '1.9% + 25¢')], [], 'PAYPAL *PDR Solutions US LLC, or PAYPAL NewFold ResellerClub in the United States'),
+    ('PayPal', [('Most countries', '2.9% + 25¢'), ('United States', '1.9% + 25¢')], [], 'PAYPAL *PDR Solutions US LLC, or PAYPAL NewFoldResellerClub in the United States'),
     ('WebMoney', [('Online wallet', '2.15% + $0.035')], [], ''),
     ('Local options', [('Alipay, China', '1.8% + $0.035'), ('UMPay, China', '0.8%'), ('Ebanx, Brazil', '2.75%')], [], ''),
 ]
@@ -45,7 +45,7 @@ TABLE_IN = [
 ]
 TABLE_GL = [
     ('card', 'Pay.pw', 'Visa, Mastercard, American Express or Discover', [('2.7% + 10¢', 'debit or credit card')], 'EIG*ResellerClub', ''),
-    ('wallet', 'PayPal', 'Debit card, credit card or PayPal balance', [('2.9% + 25¢', 'most countries'), ('1.9% + 25¢', 'United States')], 'PAYPAL *PDR Solutions US LLC, or PAYPAL NewFold ResellerClub in the United States', ''),
+    ('wallet', 'PayPal', 'Debit card, credit card or PayPal balance', [('2.9% + 25¢', 'most countries'), ('1.9% + 25¢', 'United States')], 'PAYPAL *PDR Solutions US LLC, or PAYPAL NewFoldResellerClub in the United States', ''),
     ('globe', 'WebMoney', 'Online wallet', [('2.15% + $0.035', '')], '', ''),
     ('bank', 'Wire transfer', 'US dollars only', [('$15', 'per transfer')], '', ''),
 ]
@@ -67,7 +67,7 @@ BANK_GL = {
     'lead': 'Send US dollars from your bank to your ResellerClub balance.',
     'steps': [
         ('Get our bank details', f'<a href="{HELP}">Ask our billing team</a> for the account to pay into.' + Q),
-        ('Send your wire', 'Pay in US dollars. A $15 wire transfer fee applies.'),
+        ('Send your wire', 'Pay in US dollars. A $15 wire transfer fee applies.' + Q),
         ('Raise a billing ticket', f'<a href="{HELP}">Send us the transfer details</a> so we can match your payment.'),
         ('Use your balance', 'We confirm the transfer and credit your account within 5 working days.' + Q),
     ],
@@ -89,7 +89,7 @@ WITHDRAW = {
 }
 
 FAQ = [
-    ('Do I need to pay to create an account?', 'No. There is no activation or sign-up fee. You add funds when you are ready to start selling.'),
+    ('Do I need to pay to create an account?', 'No. There is no activation or sign-up fee. To start selling, you make a first deposit, and you can use all of it to buy our products. <a href="/pricing">See pricing</a>.'),
     ('Why was less added to my balance than I paid?', 'For card and PayPal payments, the transaction fee is deducted before the funds reach your balance.'),
     ('Do my funds expire?', 'No. Your funds have no time limit, and you can use all of them to buy any of our products and services.'),
     ('What happens if my balance runs out?', 'You can add any amount whenever you need to. If a customer orders while your balance is too low, the order stays in Pending Execution until you add the funds.'),

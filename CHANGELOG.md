@@ -1,6 +1,8 @@
 # Changelog
 
 ## 28 December 2026
+- **Audit:** corrected the US PayPal statement name, the account cost answer and the GST wording, and removed SSL page leftovers. See `CONTENT-CHECK.md`.
+- **Design:** removed the glow behind "Ready to start selling?".
 - **Review option:** the fees section can be seen as Cards (default) or as the original Table, using the switch in the top bar.
 - **Fees:** the table is now a set of cards. Bank or wire transfer has a large card, and each online method has its own card with its logo, fees and statement name.
 - **Fix:** removed the black line under an open FAQ question, and gave keyboard users a clear focus ring on questions, links and buttons.
