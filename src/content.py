@@ -14,19 +14,27 @@ HERO = {
 
 FEES_LEAD = 'Each method has its own transaction fee. For card and PayPal payments, the fee is deducted before the funds reach your balance.'
 
-# icon, name, detail, [(fee, note)], name on statement, tag
+# Bank transfer is shown on its own above the India table
+FEATURE_IN = {'tag': 'Lowest fee', 'title': 'IMPS, RTGS or NEFT', 'text': 'Bank transfer to your own virtual account',
+              'fee': '0.02%', 'fee_note': '+ 18% GST per transaction', 'link': 'See how it works'}
+TABLE_IN_TITLE = 'Or pay online'
+
+# name, detail, card logos, fees by column (one value = same for every column), names on statement
+# A fee starting with "*" is the lowest in its column.
+COLS_IN = ['Netbanking', 'Debit card', 'Credit card']
 METHODS_IN = [
-    ('bank', 'IMPS, RTGS or NEFT', 'Bank transfer to your own virtual account', [('0.02%', '+ 18% GST')], '', 'Lowest fee'),
-    ('card', 'PayU', 'Netbanking, debit card or credit card', [('1.95%', 'netbanking or debit card'), ('2.5%', 'credit card')], 'Endurance International Group (India) Private Limited, or payu.in/resellerclub', ''),
-    ('card', 'CCAvenue', 'Netbanking, debit card or credit card', [('2%', 'netbanking or debit card'), ('2.2%', 'credit card')], 'www.ccavenue.com/resellerclub', ''),
-    ('card', 'Pay.pw', 'Visa, Mastercard, RuPay, American Express or Discover', [('2.7% + ₹6', 'debit or credit card')], 'RAZ*ResellerClub.com', ''),
-    ('wallet', 'PayPal', 'Only for clients outside India', [('6% + 25¢', '')], 'PAYPAL *EIGIndia', ''),
+    ('PayU', 'Netbanking and cards', [], ['*1.95%', '*1.95%', '2.5%'], ['payu.in/resellerclub', 'Endurance International Group (India) Private Limited']),
+    ('CCAvenue', 'Netbanking and cards', [], ['2%', '2%', '*2.2%'], ['www.ccavenue.com/resellerclub']),
+    ('Pay.pw', 'Cards only', ['Visa', 'Mastercard', 'RuPay', 'American Express', 'Discover'], ['', '2.7% + ₹6', '2.7% + ₹6'], ['RAZ*ResellerClub.com']),
+    ('PayPal', 'Only for clients outside India', [], ['6% + 25¢'], ['PAYPAL *EIGIndia']),
 ]
+LEGEND_IN = 'Lowest online fee for that way of paying'
+COLS_GL = ['Most countries', 'United States']
 METHODS_GL = [
-    ('card', 'Pay.pw', 'Visa, Mastercard, American Express or Discover', [('2.7% + 10¢', 'debit or credit card')], 'EIG*ResellerClub', ''),
-    ('wallet', 'PayPal', 'Debit card, credit card or PayPal balance', [('2.9% + 25¢', 'most countries'), ('1.9% + 25¢', 'United States')], 'PAYPAL *PDR Solutions US LLC, or PAYPAL NewFold ResellerClub in the United States', ''),
-    ('globe', 'WebMoney', 'Online wallet', [('2.15% + $0.035', '')], '', ''),
-    ('bank', 'Wire transfer', 'US dollars only', [('$15', 'per transfer')], '', ''),
+    ('Pay.pw', 'Debit or credit card', ['Visa', 'Mastercard', 'American Express', 'Discover'], ['2.7% + 10¢', '2.7% + 10¢'], ['EIG*ResellerClub']),
+    ('PayPal', 'Debit card, credit card or PayPal balance', [], ['2.9% + 25¢', '1.9% + 25¢'], ['PAYPAL *PDR Solutions US LLC', 'PAYPAL NewFold ResellerClub (United States)']),
+    ('WebMoney', 'Online wallet', [], ['2.15% + $0.035', '2.15% + $0.035'], []),
+    ('Wire transfer', 'US dollars only', [], ['$15 per transfer', '$15 per transfer'], None),
 ]
 LOCAL_GL = '<strong>Also available locally:</strong> Alipay (1.8% + $0.035) and UMPay (0.8%) in China, and Ebanx (2.75%) in Brazil.' + Q
 

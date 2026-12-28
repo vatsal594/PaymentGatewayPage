@@ -21,19 +21,32 @@ def btn(t, h, c=''): return f'<a class="pm-btn {c}" href="{h}">{t}</a>'
 def head(d): return f'<div class="pm-head"><p class="pm-eye">{d["eyebrow"]}</p><h2>{d["title"]}</h2>' + (f'<p class="pm-lead">{d["lead"]}</p>' if d.get('lead') else '') + '</div>'
 def both(a, b, tag='div'): return f'<{tag} class="only-in">{a}</{tag}><{tag} class="only-gl">{b}</{tag}>'
 
-def table(rows, cap):
-    out = ''
-    for i, name, sub, fees, stmt, tag in rows:
-        fee = ''.join(f'<span class="pm-f"><b>{a}</b>{" " + n if n else ""}</span>' for a, n in fees)
-        st = stmt + C.Q if stmt else '<span class="pm-none">Not listed</span>' + C.Q if name == 'WebMoney' else '<span class="pm-none">Not applicable</span>'
-        out += (f'<tr><th scope="row"><div class="pm-m"><span class="pm-ic">{ic(i)}</span><span><strong>{name}'
-                + (f'<em class="pm-tag">{tag}</em>' if tag else '') + f'</strong><small>{sub}</small></span></div></th>'
-                f'<td data-l="Transaction fee"><div>{fee}{C.Q}</div></td><td data-l="Name on your statement"><div>{st}</div></td></tr>')
-    return f'<figure class="wp-block-table pm-table"><table><caption class="pm-sr">{cap}</caption><thead><tr><th scope="col">Payment method</th><th scope="col">Transaction fee</th><th scope="col">Name on your statement</th></tr></thead><tbody>{out}</tbody></table></figure>'
-
 def steps(l): return '<ol class="pm-steps">' + ''.join(f'<li class="pm-step"><span class="pm-n" aria-hidden="true">{n}</span><h3>{h}</h3><p>{p}</p></li>' for n, (h, p) in enumerate(l, 1)) + '</ol>'
 
-LG = {'Visa': ('w_visa.svg', 'svg+xml', 24), 'Mastercard': ('w_mc.svg', 'svg+xml', 42), 'American Express': ('w_amex.svg', 'svg+xml', 42), 'Discover': ('w_disc.svg', 'svg+xml', 20), 'RuPay': ('w_rupay.svg', 'svg+xml', 26), 'PayPal': ('w_paypal.svg', 'svg+xml', 28), 'PayU': ('o_payu.png', 'png', 28), 'CCAvenue': ('o_cca.jpg', 'jpeg', 42), 'WebMoney': ('o_wm.png', 'png', 28)}
+LG = {'Visa': ('w_visa.svg', 'svg+xml', 24), 'Mastercard': ('w_mc.svg', 'svg+xml', 42), 'American Express': ('w_amex.svg', 'svg+xml', 42), 'Discover': ('w_disc.svg', 'svg+xml', 20), 'RuPay': ('w_rupay.svg', 'svg+xml', 26), 'PayPal': ('w_paypal.svg', 'svg+xml', 28), 'PayU': ('o_payu.png', 'png', 28), 'CCAvenue': ('o_cca.jpg', 'jpeg', 42), 'WebMoney': ('o_wm.png', 'png', 28), 'Pay.pw': ('o_paypw.png', 'png', 28)}
+def logo(n, h, alt): f, t, _ = LG[n]; return f'<img class="pm-logo" alt="{alt}" style="height:{h}px" src="{data(SRC / "logos" / f, t)}">'
+ROWH = {'PayU': 26, 'CCAvenue': 38, 'Pay.pw': 28, 'PayPal': 26, 'WebMoney': 28}
+MINI = {'Visa': 11, 'Mastercard': 20, 'RuPay': 12, 'American Express': 20, 'Discover': 10}
+DASH = '<span class="pm-dash" aria-hidden="true">–</span><span class="pm-sr">Not available</span>'
+def fee_html(f):
+    if not f: return DASH
+    low = f.startswith('*'); f = f.lstrip('*')
+    m = re.match(r'(\S+)(.*)', f)
+    return f'<span class="pm-fee{" low" if low else ""}"><b>{m[1]}</b>{"<i>" + m[2].strip() + "</i>" if m[2] else ""}{"<span class=pm-sr> (lowest)</span>" if low else ""}</span>{C.Q}'
+def table(cols, rows, cap):
+    out = ''
+    for name, sub, brands, fees, stmt in rows:
+        top = logo(name, ROWH[name], name) if name in LG else f'<span class="pm-word">{ic("bank", 22)}{name}</span>'
+        mini = '<span class="pm-mini">' + ''.join(f'<span>{logo(b, MINI[b], b)}</span>' for b in brands) + '</span>' if brands else ''
+        if len(fees) == 1: cells = f'<td class="pm-c" colspan="{len(cols)}" data-l="All payments">{fee_html(fees[0])}</td>'
+        else: cells = ''.join(f'<td class="pm-c" data-l="{c}">{fee_html(f)}</td>' for c, f in zip(cols, fees))
+        st = DASH.replace('Not available', 'Not applicable') if stmt is None else ('<span class="pm-none">Not listed</span>' + C.Q if not stmt else f'<span class="pm-s1">{stmt[0]}</span>' + (f'<span class="pm-s2">or {stmt[1]}</span>' if len(stmt) > 1 else '') + C.Q)
+        out += f'<tr><th scope="row"><span class="pm-top">{top}</span><small>{sub}</small>{mini}</th>{cells}<td class="pm-st" data-l="Name on your statement">{st}</td></tr>'
+    hd = ''.join(f'<th scope="col" class="pm-c">{c}</th>' for c in cols)
+    return f'<figure class="wp-block-table pm-table cols{len(cols)}"><table><caption class="pm-sr">{cap}</caption><thead><tr><th scope="col">Payment method</th>{hd}<th scope="col">Name on your statement</th></tr></thead><tbody>{out}</tbody></table></figure>'
+def feature(f): return (f'<div class="pm-feat"><span class="pm-fi">{ic("bank", 26)}</span><div class="pm-ft"><h3>{f["title"]} <em class="pm-tag">{f["tag"]}</em></h3><p>{f["text"]}</p></div>'
+    f'<div class="pm-ff"><b>{f["fee"]}</b><span>{f["fee_note"]}{C.Q}</span></div><a class="pm-btn ghost" href="#bank-transfer">{f["link"]}</a></div><h3 class="pm-sub">{C.TABLE_IN_TITLE}</h3>')
+
 def logos(names, rep):
     one = ''.join(f'<div class="pm-li"><img alt="" style="height:{LG[n][2]}px" src="{data(SRC / "logos" / LG[n][0], LG[n][1])}"></div>' for n in names)
     return f'<p class="pm-sr">Accepted: {", ".join(names)}.</p><div class="pm-mq" aria-hidden="true"><div class="pm-tr">' + f'<div class="pm-set">{one}</div>' * (rep * 2) + '</div></div>'
@@ -55,7 +68,7 @@ BODY = f'''
 
 <section class="pm-sec grey" id="methods"><div class="pm-w">
 {head({'eyebrow': 'Methods and fees', 'title': 'Choose how you pay, and see what it costs.', 'lead': C.FEES_LEAD})}
-{both(table(C.METHODS_IN, 'Payment methods and fees in India'), table(C.METHODS_GL, 'Payment methods and fees outside India') + f'<p class="pm-note">{C.LOCAL_GL}</p>')}
+{both(feature(C.FEATURE_IN) + table(C.COLS_IN, C.METHODS_IN, 'Online payment methods and fees in India') + f'<p class="pm-note"><span class="pm-key"></span>{C.LEGEND_IN}</p>', table(C.COLS_GL, C.METHODS_GL, 'Payment methods and fees outside India') + f'<p class="pm-note">{C.LOCAL_GL}</p>')}
 </div></section>
 
 <section class="pm-sec" id="bank-transfer"><div class="pm-w">
