@@ -14,6 +14,12 @@ ICON = {
  'globe': '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
  'check': '<path d="M20 6 9 17l-5-5"/>', 'info': '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
  'shield': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+ 'hash': '<path d="M4 9h16"/><path d="M4 15h16"/><path d="M10 3 8 21"/><path d="M16 3l-2 18"/>',
+ 'payee': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/>',
+ 'send': '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+ 'ticket': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M8 13h8"/><path d="M8 17h5"/>',
+ 'chat': '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ 'arrow': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
  'undo': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'}
 def ic(n, z=20): return f'<svg width="{z}" height="{z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON[n]}</svg>'
 def data(p, t): return f'data:image/{t};base64,' + base64.b64encode(p.read_bytes()).decode()
@@ -21,7 +27,9 @@ def btn(t, h, c=''): return f'<a class="pm-btn {c}" href="{h}">{t}</a>'
 def head(d): return f'<div class="pm-head"><p class="pm-eye">{d["eyebrow"]}</p><h2>{d["title"]}</h2>' + (f'<p class="pm-lead">{d["lead"]}</p>' if d.get('lead') else '') + '</div>'
 def both(a, b, tag='div'): return f'<{tag} class="only-in">{a}</{tag}><{tag} class="only-gl">{b}</{tag}>'
 
-def steps(l): return '<ol class="pm-steps">' + ''.join(f'<li class="pm-step"><span class="pm-n" aria-hidden="true">{n}</span><h3>{h}</h3><p>{p}</p></li>' for n, (h, p) in enumerate(l, 1)) + '</ol>'
+def steps(l):
+    return '<ol class="pm-steps">' + ''.join(f'<li class="pm-step"><span class="pm-si">{ic(i, 24)}</span><span class="pm-sn">Step {n}</span><h3>{h}</h3><p>{p}</p></li>' for n, (i, h, p) in enumerate(l, 1)) + '</ol>'
+def help_bar(h): return f'<div class="pm-help"><span class="pm-hi">{ic("chat", 24)}</span><div><h3>{h[0]}</h3><p>{h[1]}</p></div><a class="pm-btn" href="{C.HELP}">{h[2]}{ic("arrow", 18)}</a></div>'
 
 LG = {'Visa': ('w_visa.svg', 'svg+xml', 24), 'Mastercard': ('w_mc.svg', 'svg+xml', 42), 'American Express': ('w_amex.svg', 'svg+xml', 42), 'Discover': ('w_disc.svg', 'svg+xml', 20), 'RuPay': ('w_rupay.svg', 'svg+xml', 26), 'PayPal': ('w_paypal.svg', 'svg+xml', 28), 'PayU': ('o_payu.png', 'png', 28), 'CCAvenue': ('o_cca.jpg', 'jpeg', 42), 'WebMoney': ('o_wm.png', 'png', 28), 'Pay.pw': ('o_paypw.png', 'png', 28)}
 CARD = {'PayU': ('card_payu.png', 'png', 24), 'CCAvenue': ('card_ccavenue.png', 'png', 24), 'Pay.pw': ('card_paypw.png', 'png', 27), 'PayPal': ('w_paypal.svg', 'svg+xml', 27), 'WebMoney': ('card_webmoney.png', 'png', 27)}
@@ -64,8 +72,8 @@ BODY = f'''
 </div><div class="pm-himg" data-o="{HERO_IMAGE}" aria-hidden="true"><img width="1024" height="768" alt="" src="{hero_img}">
 {bub('b1 only-in', 'card', 'Cards', 'Visa, Mastercard, RuPay')}{bub('b1 only-gl', 'card', 'Cards', 'Visa, Mastercard, Amex')}{bub('b2 only-in', 'bank', 'Bank transfer', 'IMPS, RTGS, NEFT')}{bub('b2 only-gl', 'bank', 'Wire transfer', 'US dollars')}{bub('b3', 'check', 'Funds added', 'Ready to use')}</div></div></section>
 
-<section class="pm-logos"><div class="pm-w"><p class="pm-lbl">{C.LOGO_LINE}</p>{both(logos(C.LOGOS_IN, 1), logos(C.LOGOS_GL, 2))}
-<nav class="pm-jump" aria-label="On this page"><a href="#methods">Methods and fees</a><a href="#bank-transfer">{both('Bank transfer', 'Wire transfer', 'span')}</a><a href="#withdraw">Withdraw funds</a><a href="#faq">FAQ</a></nav></div></section>
+<section class="pm-logos"><div class="pm-w"><p class="pm-lbl">{C.LOGO_LINE}</p>{both(logos(C.LOGOS_IN, 1), logos(C.LOGOS_GL, 2))}</div></section>
+<nav class="pm-jump" aria-label="On this page"><div class="pm-w"><a href="#methods">{ic('card')}<span>Methods and fees</span></a><a href="#bank-transfer">{ic('bank')}{both('Bank transfer', 'Wire transfer', 'span')}</a><a href="#withdraw">{ic('undo')}<span>Withdraw funds</span></a><a href="#faq">{ic('info')}<span>FAQ</span></a></div></nav>
 
 <section class="pm-sec grey" id="methods"><div class="pm-w">
 {head({'eyebrow': 'Methods and fees', 'title': 'Choose how you pay, and see what it costs.', 'lead': C.FEES_LEAD})}
@@ -74,8 +82,8 @@ BODY = f'''
 </div></section>
 
 <section class="pm-sec" id="bank-transfer"><div class="pm-w">
-{both(head(C.BANK_IN) + steps(C.BANK_IN['steps']) + f'<p class="pm-note">{C.BANK_IN["note"]}</p>',
-      head(C.BANK_GL) + steps(C.BANK_GL['steps']) + f'<div class="pm-check"><h3>{C.BANK_GL["list_title"]}</h3><ul>' + ''.join(f'<li>{ic("check", 16)}{x}</li>' for x in C.BANK_GL['list']) + '</ul></div>')}
+{both(head(C.BANK_IN) + steps(C.BANK_IN['steps']) + help_bar(C.BANK_IN['help']),
+      head(C.BANK_GL) + steps(C.BANK_GL['steps']) + f'<div class="pm-check"><h3>{C.BANK_GL["list_title"]}</h3><ul>' + ''.join(f'<li>{ic("check", 16)}{x}</li>' for x in C.BANK_GL['list']) + '</ul></div>' + help_bar(C.BANK_GL['help']))}
 </div></section>
 
 <section class="pm-sec grey" id="withdraw"><div class="pm-w pm-two top"><div>

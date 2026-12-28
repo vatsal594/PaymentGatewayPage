@@ -16,9 +16,9 @@ FEES_LEAD = 'Each method has its own transaction fee. For card and PayPal paymen
 
 # Left card: bank transfer
 FEATURE_IN = {'tag': 'Lowest fee', 'title': 'IMPS, RTGS or NEFT', 'fee': '0.02%', 'fee_note': 'per transaction (+ 18% GST)',
-              'points': ['Pay into your own virtual account', 'No ticket needed for a receipt', 'IMPS works 24 hours a day, 365 days a year'], 'link': 'See how it works'}
+              'points': ['Pay into your own virtual account', 'No ticket needed for a receipt', 'IMPS works 24 hours a day, 365 days a year', 'Refunds go back to the same account'], 'link': 'See how it works'}
 FEATURE_GL = {'tag': 'US dollars', 'title': 'Wire transfer', 'fee': '$15', 'fee_note': 'per transfer',
-              'points': ['Pay in US dollars from your bank', 'Raise a billing ticket after you pay', 'Credited within 5 working days' + Q], 'link': 'See how it works'}
+              'points': ['Pay in US dollars from your bank', 'Raise a billing ticket after you pay', 'We confirm it and credit your account within 5 working days' + Q], 'link': 'See how it works'}
 
 # Right cards: name, [(way of paying, fee)], card logos, name on statement
 METHODS_IN = [
@@ -55,22 +55,23 @@ BANK_IN = {
     'eyebrow': 'Bank transfer', 'title': 'Pay by IMPS, RTGS or NEFT.',
     'lead': 'Transfer straight to your own virtual account. You don’t need to raise a ticket or call billing to get a receipt.',
     'steps': [
-        ('Get your account number', 'Find your virtual account number in your control panel.'),
-        ('Add it as a payee', 'Save it as a payee or beneficiary in your banking app.'),
-        ('Transfer the funds', 'IMPS is the faster option and works 24 hours a day, 365 days a year.'),
-        ('Use your balance', 'NEFT and RTGS funds are credited once received, as per banking hours.'),
+        ('hash', 'Get your account number', 'Find your virtual account number in your control panel.'),
+        ('payee', 'Add it as a payee', 'Save it as a payee or beneficiary in your banking app.'),
+        ('send', 'Transfer the funds', 'IMPS is the faster option and works 24 hours a day, 365 days a year.'),
+        ('wallet', 'Use your balance', 'NEFT and RTGS funds are credited once received, as per banking hours.'),
     ],
-    'note': f'Need help with a transfer? <a href="{HELP}">Contact our billing team</a>.',
+    'help': ('Need help with a transfer?', 'Connect with our billing team to know more.', 'Contact billing team'),
 }
 BANK_GL = {
     'eyebrow': 'Wire transfer', 'title': 'Pay by wire transfer.',
     'lead': 'Send US dollars from your bank to your ResellerClub balance.',
     'steps': [
-        ('Get our bank details', f'<a href="{HELP}">Ask our billing team</a> for the account to pay into.' + Q),
-        ('Send your wire', 'Pay in US dollars. A $15 wire transfer fee applies.' + Q),
-        ('Raise a billing ticket', f'<a href="{HELP}">Send us the transfer details</a> so we can match your payment.'),
-        ('Use your balance', 'We confirm the transfer and credit your account within 5 working days.' + Q),
+        ('bank', 'Get our bank details', f'<a href="{HELP}">Ask our billing team</a> for the account to pay into.' + Q),
+        ('send', 'Send your wire', 'Pay in US dollars. A $15 wire transfer fee applies.' + Q),
+        ('ticket', 'Raise a billing ticket', f'<a href="{HELP}">Send us the transfer details</a> so we can match your payment.'),
+        ('wallet', 'Use your balance', 'We confirm the transfer and credit your account within 5 working days.' + Q),
     ],
+    'help': ('Need help with a wire transfer?', 'Our billing team can share the bank details and answer your questions.', 'Contact billing team'),
     'list_title': 'What to include in your ticket',
     'list': ['Reseller username', 'Company name', 'Date of transfer', 'Originating bank', 'Amount transferred', 'Your bank account number'],
 }
