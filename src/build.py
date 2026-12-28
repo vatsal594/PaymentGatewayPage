@@ -38,6 +38,16 @@ def card(name, fees, brands, stmt):
     return f'<article class="pm-pay"><h3>{top}</h3><dl>{rows}</dl>{mini}{foot}</article>'
 def fees(f, rows): return f'<div class="pm-fees">{feature(f)}<div class="pm-grid">' + ''.join(card(*r) for r in rows) + '</div></div>'
 
+def table(rows, cap):
+    out = ''
+    for i, name, sub, fees, stmt, tag in rows:
+        fee = ''.join(f'<span class="pm-f"><b>{a}</b>{" " + n if n else ""}</span>' for a, n in fees)
+        st = stmt + C.Q if stmt else '<span class="pm-none">Not listed</span>' + C.Q if name == 'WebMoney' else '<span class="pm-none">Not applicable</span>'
+        out += (f'<tr><th scope="row"><div class="pm-m"><span class="pm-ic">{ic(i)}</span><span><strong>{name}'
+                + (f'<em class="pm-tag">{tag}</em>' if tag else '') + f'</strong><small>{sub}</small></span></div></th>'
+                f'<td data-l="Transaction fee"><div>{fee}{C.Q}</div></td><td data-l="Name on your statement"><div>{st}</div></td></tr>')
+    return f'<figure class="wp-block-table pm-table"><table><caption class="pm-sr">{cap}</caption><thead><tr><th scope="col">Payment method</th><th scope="col">Transaction fee</th><th scope="col">Name on your statement</th></tr></thead><tbody>{out}</tbody></table></figure>'
+
 def logos(names, rep):
     one = ''.join(f'<div class="pm-li"><img alt="" style="height:{LG[n][2]}px" src="{data(SRC / "logos" / LG[n][0], LG[n][1])}"></div>' for n in names)
     return f'<p class="pm-sr">Accepted: {", ".join(names)}.</p><div class="pm-mq" aria-hidden="true"><div class="pm-tr">' + f'<div class="pm-set">{one}</div>' * (rep * 2) + '</div></div>'
@@ -59,7 +69,8 @@ BODY = f'''
 
 <section class="pm-sec grey" id="methods"><div class="pm-w">
 {head({'eyebrow': 'Methods and fees', 'title': 'Choose how you pay, and see what it costs.', 'lead': C.FEES_LEAD})}
-{both(fees(C.FEATURE_IN, C.METHODS_IN), fees(C.FEATURE_GL, C.METHODS_GL))}
+<div class="only-cards">{both(fees(C.FEATURE_IN, C.METHODS_IN), fees(C.FEATURE_GL, C.METHODS_GL))}</div>
+<div class="only-table">{both(table(C.TABLE_IN, 'Payment methods and fees in India'), table(C.TABLE_GL, 'Payment methods and fees outside India') + f'<p class="pm-note">{C.LOCAL_GL}</p>')}</div>
 </div></section>
 
 <section class="pm-sec" id="bank-transfer"><div class="pm-w">
@@ -76,7 +87,7 @@ BODY = f'''
 <div class="schema-faq wp-block-yoast-faq-block rc-yoast-faq">{''.join(f'<div class="schema-faq-section"><strong class="schema-faq-question" role="button" tabindex="0" aria-expanded="false" aria-controls="fa{n}">{q}</strong><p class="schema-faq-answer" id="fa{n}">{a}</p></div>' for n, (q, a) in enumerate(C.FAQ))}</div></div></section>
 
 <section class="pm-sec dark"><div class="pm-w narrow">{head(C.CTA)}<div class="pm-btns c">{btn('Become a reseller', '/signup')}{btn('See pricing', '/pricing', 'glass')}</div></div></section>'''
-BAR = '<div id="pmbar" role="region" aria-label="Mockup controls"><span>Mockup for review</span><div><button data-v="in">India</button><button data-v="gl">Global</button></div><button id="pmq">Show "confirm" labels</button></div>'
+BAR = '<div id="pmbar" role="region" aria-label="Mockup controls"><span>Mockup for review</span><div><button data-v="in">India</button><button data-v="gl">Global</button></div><div><span>Fees as</span><button data-f="cards">Cards</button><button data-f="table">Table</button></div><button id="pmq">Show "confirm" labels</button></div>'
 
 s = (SRC / 'shell.html').read_text(encoding='utf-8')
 for k, v in {'{{CSS}}': '<style id="pm">' + (SRC / 'page.css').read_text(encoding='utf-8') + '</style>', '{{BAR}}': BAR,

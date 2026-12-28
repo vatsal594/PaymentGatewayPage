@@ -34,6 +34,23 @@ METHODS_GL = [
     ('Local options', [('Alipay, China', '1.8% + $0.035'), ('UMPay, China', '0.8%'), ('Ebanx, Brazil', '2.75%')], [], ''),
 ]
 
+# ---- Table view of the same fees (review bar: Table). If a fee changes, update the cards above AND this table. ----
+# icon, name, detail, [(fee, note)], name on statement, tag
+TABLE_IN = [
+    ('bank', 'IMPS, RTGS or NEFT', 'Bank transfer to your own virtual account', [('0.02%', '+ 18% GST')], '', 'Lowest fee'),
+    ('card', 'PayU', 'Netbanking, debit card or credit card', [('1.95%', 'netbanking or debit card'), ('2.5%', 'credit card')], 'Endurance International Group (India) Private Limited, or payu.in/resellerclub', ''),
+    ('card', 'CCAvenue', 'Netbanking, debit card or credit card', [('2%', 'netbanking or debit card'), ('2.2%', 'credit card')], 'www.ccavenue.com/resellerclub', ''),
+    ('card', 'Pay.pw', 'Visa, Mastercard, RuPay, American Express or Discover', [('2.7% + ₹6', 'debit or credit card')], 'RAZ*ResellerClub.com', ''),
+    ('wallet', 'PayPal', 'Only for clients outside India', [('6% + 25¢', '')], 'PAYPAL *EIGIndia', ''),
+]
+TABLE_GL = [
+    ('card', 'Pay.pw', 'Visa, Mastercard, American Express or Discover', [('2.7% + 10¢', 'debit or credit card')], 'EIG*ResellerClub', ''),
+    ('wallet', 'PayPal', 'Debit card, credit card or PayPal balance', [('2.9% + 25¢', 'most countries'), ('1.9% + 25¢', 'United States')], 'PAYPAL *PDR Solutions US LLC, or PAYPAL NewFold ResellerClub in the United States', ''),
+    ('globe', 'WebMoney', 'Online wallet', [('2.15% + $0.035', '')], '', ''),
+    ('bank', 'Wire transfer', 'US dollars only', [('$15', 'per transfer')], '', ''),
+]
+LOCAL_GL = '<strong>Also available locally:</strong> Alipay (1.8% + $0.035) and UMPay (0.8%) in China, and Ebanx (2.75%) in Brazil.' + Q
+
 BANK_IN = {
     'eyebrow': 'Bank transfer', 'title': 'Pay by IMPS, RTGS or NEFT.',
     'lead': 'Transfer straight to your own virtual account. You don’t need to raise a ticket or call billing to get a receipt.',
@@ -77,7 +94,7 @@ FAQ = [
     ('Do my funds expire?', 'No. Your funds have no time limit, and you can use all of them to buy any of our products and services.'),
     ('What happens if my balance runs out?', 'You can add any amount whenever you need to. If a customer orders while your balance is too low, the order stays in Pending Execution until you add the funds.'),
     ('What are Total Receipts?', 'Total Receipts is all the business you have done with us, plus your current deposit. It decides your pricing slab, so your prices get better as it grows. <a href="/pricing">See pricing</a>.'),
-    ('What name will I see on my statement?', 'It depends on how you pay. Check “On your statement” under each <a href="#methods">payment method</a>.'),
+    ('What name will I see on my statement?', 'It depends on how you pay. Look for the statement name listed with your <a href="#methods">payment method</a>.'),
     ('Who can I ask about payment or refund charges?', f'Raise a <a href="{HELP}">billing request</a> and our team will help.'),
 ]
 CTA = {'eyebrow': 'Get started', 'title': 'Ready to start selling?', 'lead': 'Create your account, add funds when you are ready, and sell under your own brand.'}
