@@ -87,7 +87,7 @@ BODY = f'''
 <div class="schema-faq wp-block-yoast-faq-block rc-yoast-faq">{''.join(f'<div class="schema-faq-section"><strong class="schema-faq-question" role="button" tabindex="0" aria-expanded="false" aria-controls="fa{n}">{q}</strong><p class="schema-faq-answer" id="fa{n}">{a}</p></div>' for n, (q, a) in enumerate(C.FAQ))}</div></div></section>
 
 <section class="pm-sec dark"><div class="pm-w narrow">{head(C.CTA)}<div class="pm-btns c">{btn('Become a reseller', '/signup')}{btn('See pricing', '/pricing', 'glass')}</div></div></section>'''
-BAR = '<div id="pmbar" role="region" aria-label="Mockup controls"><span>Mockup for review</span><div><button data-v="in">India</button><button data-v="gl">Global</button></div><div><span>Fees as</span><button data-f="cards">Cards</button><button data-f="table">Table</button></div><button id="pmq">Show "confirm" labels</button></div>'
+BAR = '<div id="pmbar" role="region" aria-label="Mockup controls"><span>Mockup for review</span><div><button data-v="in">India</button><button data-v="gl">Global</button></div><div><span>Fees as</span><button data-f="cards">Cards</button><button data-f="table">Table</button></div><button id="pmq">Show "confirm" labels</button></div><div id="pmnote" role="status"></div>'
 
 s = (SRC / 'shell.html').read_text(encoding='utf-8')
 for k, v in {'{{CSS}}': '<style id="pm">' + (SRC / 'page.css').read_text(encoding='utf-8') + '</style>', '{{BAR}}': BAR,

@@ -2092,9 +2092,13 @@ body:not(.f-table) .only-table,body.f-table .only-cards{display:none!important}
 .pm-m{display:flex;gap:16px;align-items:center}.pm-m strong{display:block;color:#10151f;font-size:16px}.pm-m small{font-size:14px;color:#515a6b}.pm-ic{flex:none;width:44px;height:44px;border-radius:10px;background:#f0eeff;color:#6d5ef6;display:grid;place-items:center}
 .pm-table .pm-tag{display:inline-block;margin-left:10px;padding:2px 9px;border-radius:6px;background:#e2defe;color:#4634be;font-size:12.5px;font-style:normal;font-weight:700;vertical-align:1px}
 @media(max-width:640px){.pm-table thead{display:none}.pm-table tr{display:block;padding:18px}.pm-table tbody tr+tr{border-top:1px solid #eef0f4}.pm-table tbody tr td{display:block;padding:0;border:0!important;overflow-wrap:anywhere}.pm-table td[data-l]{margin-top:12px}.pm-table td[data-l]::before{content:attr(data-l);display:block;font-size:13px;color:#515a6b}.pm-table tbody th{display:block;padding:0;border:0!important;width:auto!important}.pm-table tbody tr td[data-l]{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;margin-top:14px;font-size:15px}.pm-table td[data-l]:before{line-height:1.5}}
+
+/* ---- Mockup note shown when a link to another page is clicked ---- */
+#pmnote{position:fixed;left:50%;bottom:24px;z-index:99999;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 40px);padding:11px 18px;border-radius:10px;background:#171438;color:#fff;font:600 14px var(--wp--preset--font-family--hanken-grotesk);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+#pmnote.on{opacity:1;visibility:visible}
 </style></head>
 
-<body class="wp-singular page-template page-template-page-no-title page page-id-219 wp-custom-logo wp-embed-responsive wp-theme-twentytwentyfour wp-child-theme-resellerclub"><div id="pmbar" role="region" aria-label="Mockup controls"><span>Mockup for review</span><div><button data-v="in">India</button><button data-v="gl">Global</button></div><div><span>Fees as</span><button data-f="cards">Cards</button><button data-f="table">Table</button></div><button id="pmq">Show "confirm" labels</button></div>
+<body class="wp-singular page-template page-template-page-no-title page page-id-219 wp-custom-logo wp-embed-responsive wp-theme-twentytwentyfour wp-child-theme-resellerclub"><div id="pmbar" role="region" aria-label="Mockup controls"><span>Mockup for review</span><div><button data-v="in">India</button><button data-v="gl">Global</button></div><div><span>Fees as</span><button data-f="cards">Cards</button><button data-f="table">Table</button></div><button id="pmq">Show "confirm" labels</button></div><div id="pmnote" role="status"></div>
     <!-- Google Tag Manager (noscript) -->
     
     <!-- End Google Tag Manager (noscript) -->
@@ -2344,6 +2348,17 @@ body:not(.f-table) .only-table,body.f-table .only-cards{display:none!important}
   document.querySelectorAll('.pm-page a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); document.querySelector(a.getAttribute('href')).scrollIntoView(); });
   });
+  // Mockup only: links to other pages are off, so reviewers stay on this page
+  var note = document.getElementById('pmnote'), timer;
+  function stay(e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || (a.getAttribute('href').charAt(0) === '#' && a.closest('.pm-page'))) return;
+    e.preventDefault();
+    note.textContent = 'Links to other pages are off in this mockup'; note.classList.add('on');
+    clearTimeout(timer); timer = setTimeout(function () { note.classList.remove('on'); }, 2200);
+  }
+  document.addEventListener('click', stay, true); document.addEventListener('auxclick', stay, true);
+  document.addEventListener('submit', function (e) { e.preventDefault(); }, true);
   // FAQ
   document.querySelectorAll('.schema-faq-question').forEach(function (e) {
     function t() { e.setAttribute('aria-expanded', e.parentNode.classList.toggle('is-open')); }

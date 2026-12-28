@@ -20,3 +20,9 @@ To open a view directly, add `#table`, `#global` or `#global-table` to the end o
 | `CHANGELOG.md` | What changed and when |
 
 Do not edit `index.html` by hand. Change the files in `src/` and build again.
+
+## Live link
+
+https://vatsal594.github.io/PaymentGatewayPage/
+
+Only `index.html` is published. To update it, run `python src/build.py`, commit, then run `python src/publish.py`. Links to other pages are off in the mockup so reviewers stay on this page.
