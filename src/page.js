@@ -13,7 +13,7 @@
     b.classList.toggle('f-table', x === 'table');
     document.querySelectorAll('#pmbar [data-f]').forEach(function (e) { e.setAttribute('aria-pressed', e.dataset.f === x); });
   }
-  document.querySelectorAll('#pmbar [data-f]').forEach(function (e) { e.onclick = function () { fees(e.dataset.f); }; });
+  document.querySelectorAll('#pmbar [data-f]').forEach(function (e) { e.onclick = function () { fees(e.dataset.f); document.getElementById('methods').scrollIntoView(); }; });
   function fromLink() {
     fees(/table/.test(location.hash) ? 'table' : 'cards');
     view(/global/.test(location.hash) ? 'gl' : 'in');
