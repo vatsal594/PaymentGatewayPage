@@ -14,8 +14,12 @@
     document.querySelectorAll('#pmbar [data-f]').forEach(function (e) { e.setAttribute('aria-pressed', e.dataset.f === x); });
   }
   document.querySelectorAll('#pmbar [data-f]').forEach(function (e) { e.onclick = function () { fees(e.dataset.f); }; });
-  fees(/table/.test(location.hash) ? 'table' : 'cards');
-  view(/global/.test(location.hash) ? 'gl' : 'in');
+  function fromLink() {
+    fees(/table/.test(location.hash) ? 'table' : 'cards');
+    view(/global/.test(location.hash) ? 'gl' : 'in');
+  }
+  fromLink();
+  window.addEventListener('hashchange', fromLink);
   // Links within the page (the file uses a <base>, so handle them here)
   document.querySelectorAll('.pm-page a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); document.querySelector(a.getAttribute('href')).scrollIntoView(); });
