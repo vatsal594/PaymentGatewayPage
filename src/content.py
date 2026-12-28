@@ -14,29 +14,25 @@ HERO = {
 
 FEES_LEAD = 'Each method has its own transaction fee. For card and PayPal payments, the fee is deducted before the funds reach your balance.'
 
-# Bank transfer is shown on its own above the India table
-FEATURE_IN = {'tag': 'Lowest fee', 'title': 'IMPS, RTGS or NEFT', 'text': 'Bank transfer to your own virtual account',
-              'fee': '0.02%', 'fee_note': '+ 18% GST per transaction', 'link': 'See how it works'}
-TABLE_IN_TITLE = 'Or pay online'
+# Left card: bank transfer
+FEATURE_IN = {'tag': 'Lowest fee', 'title': 'IMPS, RTGS or NEFT', 'fee': '0.02%', 'fee_note': '+ 18% GST per transaction',
+              'points': ['Pay into your own virtual account', 'No ticket needed for a receipt', 'IMPS works 24 hours a day, 365 days a year'], 'link': 'See how it works'}
+FEATURE_GL = {'tag': 'US dollars', 'title': 'Wire transfer', 'fee': '$15', 'fee_note': 'per transfer',
+              'points': ['Pay in US dollars from your bank', 'Raise a billing ticket after you pay', 'Credited within 5 working days' + Q], 'link': 'See how it works'}
 
-# name, detail, card logos, fees by column (one value = same for every column), names on statement
-# A fee starting with "*" is the lowest in its column.
-COLS_IN = ['Netbanking', 'Debit card', 'Credit card']
+# Right cards: name, [(way of paying, fee)], card logos, name on statement
 METHODS_IN = [
-    ('PayU', 'Netbanking and cards', [], ['*1.95%', '*1.95%', '2.5%'], ['payu.in/resellerclub', 'Endurance International Group (India) Private Limited']),
-    ('CCAvenue', 'Netbanking and cards', [], ['2%', '2%', '*2.2%'], ['www.ccavenue.com/resellerclub']),
-    ('Pay.pw', 'Cards only', ['Visa', 'Mastercard', 'RuPay', 'American Express', 'Discover'], ['', '2.7% + ₹6', '2.7% + ₹6'], ['RAZ*ResellerClub.com']),
-    ('PayPal', 'Only for clients outside India', [], ['6% + 25¢'], ['PAYPAL *EIGIndia']),
+    ('PayU', [('Netbanking', '1.95%'), ('Debit card', '1.95%'), ('Credit card', '2.5%')], [], 'payu.in/resellerclub, or Endurance International Group (India) Private Limited'),
+    ('CCAvenue', [('Netbanking', '2%'), ('Debit card', '2%'), ('Credit card', '2.2%')], [], 'www.ccavenue.com/resellerclub'),
+    ('Pay.pw', [('Debit card', '2.7% + ₹6'), ('Credit card', '2.7% + ₹6')], ['Visa', 'Mastercard', 'RuPay', 'American Express', 'Discover'], 'RAZ*ResellerClub.com'),
+    ('PayPal', [('Clients outside India only', '6% + 25¢')], [], 'PAYPAL *EIGIndia'),
 ]
-LEGEND_IN = 'Lowest online fee for that way of paying'
-COLS_GL = ['Most countries', 'United States']
 METHODS_GL = [
-    ('Pay.pw', 'Debit or credit card', ['Visa', 'Mastercard', 'American Express', 'Discover'], ['2.7% + 10¢', '2.7% + 10¢'], ['EIG*ResellerClub']),
-    ('PayPal', 'Debit card, credit card or PayPal balance', [], ['2.9% + 25¢', '1.9% + 25¢'], ['PAYPAL *PDR Solutions US LLC', 'PAYPAL NewFold ResellerClub (United States)']),
-    ('WebMoney', 'Online wallet', [], ['2.15% + $0.035', '2.15% + $0.035'], []),
-    ('Wire transfer', 'US dollars only', [], ['$15 per transfer', '$15 per transfer'], None),
+    ('Pay.pw', [('Debit card', '2.7% + 10¢'), ('Credit card', '2.7% + 10¢')], ['Visa', 'Mastercard', 'American Express', 'Discover'], 'EIG*ResellerClub'),
+    ('PayPal', [('Most countries', '2.9% + 25¢'), ('United States', '1.9% + 25¢')], [], 'PAYPAL *PDR Solutions US LLC, or PAYPAL NewFold ResellerClub in the United States'),
+    ('WebMoney', [('Online wallet', '2.15% + $0.035')], [], ''),
+    ('Local options', [('Alipay, China', '1.8% + $0.035'), ('UMPay, China', '0.8%'), ('Ebanx, Brazil', '2.75%')], [], ''),
 ]
-LOCAL_GL = '<strong>Also available locally:</strong> Alipay (1.8% + $0.035) and UMPay (0.8%) in China, and Ebanx (2.75%) in Brazil.' + Q
 
 BANK_IN = {
     'eyebrow': 'Bank transfer', 'title': 'Pay by IMPS, RTGS or NEFT.',
@@ -81,7 +77,7 @@ FAQ = [
     ('Do my funds expire?', 'No. Your funds have no time limit, and you can use all of them to buy any of our products and services.'),
     ('What happens if my balance runs out?', 'You can add any amount whenever you need to. If a customer orders while your balance is too low, the order stays in Pending Execution until you add the funds.'),
     ('What are Total Receipts?', 'Total Receipts is all the business you have done with us, plus your current deposit. It decides your pricing slab, so your prices get better as it grows. <a href="/pricing">See pricing</a>.'),
-    ('What name will I see on my statement?', 'It depends on how you pay. Check “Name on your statement” in the <a href="#methods">fees table</a>.'),
+    ('What name will I see on my statement?', 'It depends on how you pay. Check “On your statement” under each <a href="#methods">payment method</a>.'),
     ('Who can I ask about payment or refund charges?', f'Raise a <a href="{HELP}">billing request</a> and our team will help.'),
 ]
 CTA = {'eyebrow': 'Get started', 'title': 'Ready to start selling?', 'lead': 'Create your account, add funds when you are ready, and sell under your own brand.'}
