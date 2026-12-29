@@ -2,12 +2,9 @@
 
 Design mockup only. This is not the live page, and fees may change before launch.
 
-Open `index.html` in any browser. The bar at the top switches between:
+Open `index.html` in any browser. All countries are on one page. Each payment method shows where it is available.
 
-- **India** and **Global**
-- **Cards** (default) and **Table** for the fees section, so both designs can be compared
-
-To open a view directly, add `#table`, `#global` or `#global-table` to the end of the address.
+To see the details still to be confirmed, add `#confirm` to the end of the address.
 
 | File | What it holds |
 |---|---|

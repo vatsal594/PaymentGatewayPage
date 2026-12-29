@@ -1,80 +1,69 @@
 """Final page copy. Every fact comes from the old Payment Methods or Program FAQ pages
 (see CONTENT-CHECK.md). Q marks a value Billing still has to confirm."""
 Q = '<span class="pm-q">confirm</span>'
-HELP = 'https://helpdesk.resellerclub.com/'
+HELP = 'https://helpdesk.resellerclub.com/'   # opens a sign-in page, so it is for existing resellers
+CONTACT = '/contact-us'
 
 HERO = {
     'eyebrow': 'Payment methods',
     'title': 'Add funds <mark>your way.</mark>',
-    'lead_in': 'Pay by card, netbanking or bank transfer.',
-    'lead_gl': 'Pay by card, PayPal or wire transfer.',
-    'lead': 'Then use your balance to buy any ResellerClub product, from domains and hosting to email and SSL.',
+    'lead': 'Pay by card, PayPal, netbanking or bank transfer, depending on your country. Then use your balance to buy any ResellerClub product.',
     'ticks': [('shield', 'No activation or sign-up fee'), ('undo', 'Unused funds are refundable')],
 }
 
 FEES_LEAD = 'Each method has its own transaction fee. For card and PayPal payments, the fee is deducted before the funds reach your balance.'
 
-# Left card: bank transfer
-FEATURE_IN = {'tag': 'Lowest fee', 'title': 'IMPS, RTGS or NEFT', 'fee': '0.02%', 'fee_note': 'per transaction (+ 18% GST)',
-              'points': ['Pay into your own virtual account', 'No ticket needed for a receipt', 'IMPS works 24 hours a day, 365 days a year', 'Refunds go back to the same account'], 'link': 'See how it works'}
-FEATURE_GL = {'tag': 'US dollars', 'title': 'Wire transfer', 'fee': '$15', 'fee_note': 'per transfer',
-              'points': ['Pay in US dollars from your bank', 'Raise a billing ticket after you pay', 'We confirm it and credit your account within 5 working days' + Q], 'link': 'See how it works'}
-
-# Right cards: name, [(way of paying, fee)], card logos, name on statement
-METHODS_IN = [
-    ('PayU', [('Netbanking', '1.95%'), ('Debit card', '1.95%'), ('Credit card', '2.5%')], [], 'payu.in/resellerclub, or Endurance International Group (India) Private Limited'),
-    ('CCAvenue', [('Netbanking', '2%'), ('Debit card', '2%'), ('Credit card', '2.2%')], [], 'www.ccavenue.com/resellerclub'),
-    ('Pay.pw', [('Debit card', '2.7% + ₹6'), ('Credit card', '2.7% + ₹6')], ['Visa', 'Mastercard', 'RuPay', 'American Express', 'Discover'], 'RAZ*ResellerClub.com'),
-    ('PayPal', [('Clients outside India only', '6% + 25¢')], [], 'PAYPAL *EIGIndia'),
-]
-METHODS_GL = [
-    ('Pay.pw', [('Debit card', '2.7% + 10¢'), ('Credit card', '2.7% + 10¢')], ['Visa', 'Mastercard', 'American Express', 'Discover'], 'EIG*ResellerClub'),
-    ('PayPal', [('Most countries', '2.9% + 25¢'), ('United States', '1.9% + 25¢')], [], 'PAYPAL *PDR Solutions US LLC, or PAYPAL NewFoldResellerClub in the United States'),
-    ('WebMoney', [('Online wallet', '2.15% + $0.035')], [], ''),
-    ('Local options', [('Alipay, China', '1.8% + $0.035'), ('UMPay, China', '0.8%'), ('Ebanx, Brazil', '2.75%')], [], ''),
+# Bank and wire transfer cards
+FEATURES = [
+    {'where': 'India', 'tag': 'Lowest fee', 'title': 'IMPS, RTGS or NEFT', 'fee': '0.02%', 'fee_note': 'per transaction (+ 18% GST)',
+     'points': ['Pay from your banking app', 'No ticket needed for a receipt', 'IMPS works 24 hours a day, 365 days a year'], 'link': 'See how it works', 'to': '#bank-transfer'},
+    {'where': 'All countries except India', 'tag': '', 'title': 'Wire transfer', 'fee': '$15', 'fee_note': 'per transfer',
+     'points': ['Pay in US dollars from your bank', 'Raise a billing ticket after you pay', 'Credited within 5 working days' + Q], 'link': 'See how it works', 'to': '#wire-transfer'},
 ]
 
-# ---- Table view of the same fees (review bar: Table). If a fee changes, update the cards above AND this table. ----
-# icon, name, detail, [(fee, note)], name on statement, tag
-TABLE_IN = [
-    ('bank', 'IMPS, RTGS or NEFT', 'Bank transfer to your own virtual account', [('0.02%', '+ 18% GST')], '', 'Lowest fee'),
-    ('card', 'PayU', 'Netbanking, debit card or credit card', [('1.95%', 'netbanking or debit card'), ('2.5%', 'credit card')], 'Endurance International Group (India) Private Limited, or payu.in/resellerclub', ''),
-    ('card', 'CCAvenue', 'Netbanking, debit card or credit card', [('2%', 'netbanking or debit card'), ('2.2%', 'credit card')], 'www.ccavenue.com/resellerclub', ''),
-    ('card', 'Pay.pw', 'Visa, Mastercard, RuPay, American Express or Discover', [('2.7% + ₹6', 'debit or credit card')], 'RAZ*ResellerClub.com', ''),
-    ('wallet', 'PayPal', 'Only for clients outside India', [('6% + 25¢', '')], 'PAYPAL *EIGIndia', ''),
+# name, where it is available, [(country or way of paying, fee)], card logos, note, [(country, name on statement)]
+METHODS = [
+    ('Pay.pw', 'All countries', [('India', '2.7% + ₹6'), ('Other countries', '2.7% + 10¢')],
+     ['Visa', 'Mastercard', 'American Express', 'Discover', 'RuPay'], 'Debit or credit card. RuPay is available in India only.',
+     [('India', 'RAZ*ResellerClub.com'), ('Other countries', 'EIG*ResellerClub')]),
+    ('PayPal', 'All countries, limited in India', [('United States', '1.9% + 25¢'), ('Other countries', '2.9% + 25¢'), ('India, only for clients outside India', '6% + 25¢')],
+     [], '', [('United States', 'PAYPAL NewFoldResellerClub or PAYPAL *PDR Solutions US LLC'), ('Other countries', 'PAYPAL *PDR Solutions US LLC'), ('India', 'PAYPAL *EIGIndia')]),
+    ('PayU', 'India', [('Netbanking', '1.95%'), ('Debit card', '1.95%'), ('Credit card', '2.5%')], [], '', [('', 'payu.in/resellerclub, or Endurance International Group (India) Private Limited')]),
+    ('CCAvenue', 'India', [('Netbanking', '2%'), ('Debit card', '2%'), ('Credit card', '2.2%')], [], '', [('', 'www.ccavenue.com/resellerclub')]),
+    ('WebMoney', 'Outside India and Sudan', [('Online wallet', '2.15% + $0.035')], [], '', []),
+    ('Alipay', 'China', [('Transaction fee', '1.8% + $0.035')], [], '', []),
+    ('UMPay', 'China', [('Transaction fee', '0.8%')], [], '', []),
+    ('Ebanx', 'Brazil', [('Transaction fee', '2.75%')], [], '', []),
 ]
-TABLE_GL = [
-    ('card', 'Pay.pw', 'Visa, Mastercard, American Express or Discover', [('2.7% + 10¢', 'debit or credit card')], 'EIG*ResellerClub', ''),
-    ('wallet', 'PayPal', 'Debit card, credit card or PayPal balance', [('2.9% + 25¢', 'most countries'), ('1.9% + 25¢', 'United States')], 'PAYPAL *PDR Solutions US LLC, or PAYPAL NewFoldResellerClub in the United States', ''),
-    ('globe', 'WebMoney', 'Online wallet', [('2.15% + $0.035', '')], '', ''),
-    ('bank', 'Wire transfer', 'US dollars only', [('$15', 'per transfer')], '', ''),
-]
-LOCAL_GL = '<strong>Also available locally:</strong> Alipay (1.8% + $0.035) and UMPay (0.8%) in China, and Ebanx (2.75%) in Brazil.' + Q
 
 BANK_IN = {
-    'eyebrow': 'Bank transfer', 'title': 'Pay by IMPS, RTGS or NEFT.',
-    'lead': 'Transfer straight to your own virtual account. You don’t need to raise a ticket or call billing to get a receipt.',
+    'eyebrow': 'Bank transfer in India', 'title': 'Pay by IMPS, RTGS or NEFT.',
+    'lead': 'Send money to our bank account from your banking app. You don’t need to raise a ticket or call billing to get a receipt.',
     'steps': [
-        ('hash', 'Get your account number', 'Find your virtual account number in your control panel.'),
-        ('payee', 'Add it as a payee', 'Save it as a payee or beneficiary in your banking app.'),
-        ('send', 'Transfer the funds', 'IMPS is the faster option and works 24 hours a day, 365 days a year.'),
-        ('wallet', 'Use your balance', 'NEFT and RTGS funds are credited once received, as per banking hours.'),
+        ('bank', 'Copy our bank details', 'Sign in to your control panel and copy the ResellerClub virtual account number.'),
+        ('payee', 'Add us as a payee', 'In your banking app, add ResellerClub as a payee using that account number.'),
+        ('send', 'Send the money', 'Pay by IMPS, RTGS or NEFT. IMPS is faster and works 24 hours a day, 365 days a year.'),
+        ('wallet', 'Use your balance', 'We add the funds to your balance. NEFT and RTGS are credited as per banking hours.'),
     ],
-    'help': ('Need help with a transfer?', 'Connect with our billing team to know more.', 'Contact billing team'),
 }
 BANK_GL = {
-    'eyebrow': 'Wire transfer', 'title': 'Pay by wire transfer.',
-    'lead': 'Send US dollars from your bank to your ResellerClub balance.',
+    'eyebrow': 'Wire transfer outside India', 'title': 'Pay by wire transfer.',
+    'lead': 'Send US dollars from your bank to our bank account.',
     'steps': [
-        ('bank', 'Get our bank details', f'<a href="{HELP}">Ask our billing team</a> for the account to pay into.' + Q),
-        ('send', 'Send your wire', 'Pay in US dollars. A $15 wire transfer fee applies.' + Q),
-        ('ticket', 'Raise a billing ticket', f'<a href="{HELP}">Send us the transfer details</a> so we can match your payment.'),
+        ('bank', 'Copy our bank details', 'Use the bank details shown below.'),
+        ('send', 'Send the wire', 'Pay in US dollars. A $15 wire transfer fee applies.' + Q),
+        ('ticket', 'Raise a billing ticket', f'<a href="{HELP}">Sign in to our helpdesk</a> and send us your transfer details.'),
         ('wallet', 'Use your balance', 'We confirm the transfer and credit your account within 5 working days.' + Q),
     ],
-    'help': ('Need help with a wire transfer?', 'Our billing team can share the bank details and answer your questions.', 'Contact billing team'),
+    # Account number, ACH and SWIFT stay out of the mockup until Billing confirms them
+    'bank_title': 'Our bank details',
+    'bank': [('Currency', 'US dollars (USD)'), ('Beneficiary name', 'PDR Solutions US LLC'), ('Bank name', 'Wells Fargo Bank, N.A.'),
+             ('Account number', None), ('ACH number', None), ('SWIFT code', None)],
+    'bank_wait': 'Added once Billing confirms',
     'list_title': 'What to include in your ticket',
     'list': ['Reseller username', 'Company name', 'Date of transfer', 'Originating bank', 'Amount transferred', 'Your bank account number'],
 }
+HELP_BAR = ('Need help with a payment?', 'Resellers can sign in to the helpdesk and raise a billing ticket. Not a reseller yet? Contact us.', 'Sign in to helpdesk', 'Contact us')
 
 WITHDRAW = {
     'eyebrow': 'Withdraw funds', 'title': 'Changed your mind? Get your unused funds back.',
@@ -82,7 +71,7 @@ WITHDRAW = {
     'steps': [
         ('Talk to us first', 'In your control panel, go to <b>Help &gt; Contact Account Manager</b> and tell us what went wrong.'),
         ('Place your request', 'Still want a refund? Go to <b>My Billing &gt; Withdraw Funds</b> and follow the steps.'),
-        ('Get your refund', 'We pay it back the same way you paid. <span class="only-in">Bank transfers go back to the same account.</span>'),
+        ('Get your refund', 'We pay it back the same way you paid. In India, bank transfers go back to the same account.'),
     ],
     'note_title': 'Before you withdraw',
     'note': ['The amount may change slightly because of exchange rates or payment gateway charges.',
@@ -96,9 +85,8 @@ FAQ = [
     ('What happens if my balance runs out?', 'You can add any amount whenever you need to. If a customer orders while your balance is too low, the order stays in Pending Execution until you add the funds.'),
     ('What are Total Receipts?', 'Total Receipts is all the business you have done with us, plus your current deposit. It decides your pricing slab, so your prices get better as it grows. <a href="/pricing">See pricing</a>.'),
     ('What name will I see on my statement?', 'It depends on how you pay. Look for the statement name listed with your <a href="#methods">payment method</a>.'),
-    ('Who can I ask about payment or refund charges?', f'Raise a <a href="{HELP}">billing request</a> and our team will help.'),
+    ('Who can I ask about payment or refund charges?', f'<a href="{HELP}">Sign in to our helpdesk</a> and raise a billing request. If you are not a reseller yet, <a href="{CONTACT}">contact us</a>.'),
 ]
 CTA = {'eyebrow': 'Get started', 'title': 'Ready to start selling?', 'lead': 'Create your account, add funds when you are ready, and sell under your own brand.'}
 LOGO_LINE = 'Pay with the methods you already use'
-LOGOS_IN = ['Visa', 'Mastercard', 'RuPay', 'American Express', 'Discover', 'PayU', 'CCAvenue', 'PayPal']
-LOGOS_GL = ['Visa', 'Mastercard', 'American Express', 'Discover', 'PayPal', 'WebMoney']
+LOGOS = ['Visa', 'Mastercard', 'RuPay', 'American Express', 'Discover', 'PayPal', 'PayU', 'CCAvenue', 'WebMoney', 'Alipay', 'UMPay', 'Ebanx']

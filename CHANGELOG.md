@@ -1,5 +1,11 @@
 # Changelog
 
+## 29 December 2026
+- **One view for all countries:** every payment method is on one page and shows the countries it is available in. The India/Global and Cards/Table switches are gone; Cards was chosen.
+- **Bank transfer steps:** reworded to make clear the money goes to ResellerClub's account.
+- **Bank details:** added a wire transfer details panel. Account number, ACH and SWIFT are left blank until Billing confirms them.
+- **Help bar:** the button now says it opens the helpdesk sign-in, with a contact option for people who are not resellers yet.
+
 ## 28 December 2026
 - **Design v2 (approved):** bank transfer card in the darker ResellerClub purple, logo strip and section menu separated, clearer steps with icons and arrows, and a help bar with a contact button.
 - **Review option:** choosing Cards or Table now scrolls to the fees section.

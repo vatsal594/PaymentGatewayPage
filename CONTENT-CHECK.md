@@ -12,7 +12,8 @@ Checked on 28 December 2026 against the India and Global Payment Methods pages a
 - Funds have no time limit; what happens when the balance runs out; what Total Receipts are (Program FAQ)
 
 ## Corrected
-- Wire transfer: removed the claim that bank details are in the control panel. The page now points to the billing team
+- Bank transfer in India: the old page says "our" virtual account number, so the page no longer calls it the reseller's own account
+- Wire transfer: bank details are now shown on the page, with unconfirmed numbers left blank
 - WebMoney: removed "Shown at checkout"; the old page gives no statement name
 - Removed "Every way to pay", because some countries have extra methods
 - FAQ: removed an unsupported explanation about gateway partner names
@@ -28,6 +29,9 @@ Checked on 28 December 2026 against the India and Global Payment Methods pages a
 - PayPal "activated within 4 hours" from the Program FAQ: needs checking first
 
 ## To confirm before launch
+- Wire bank details: account number, ACH and SWIFT, and which beneficiary address is right (the old pages show two)
+- India virtual account number: same for everyone, or different for each reseller? It can only go on the page if it is the same for everyone
+- WebMoney in Sudan: the old page leaves it out there
 - All methods, fees and statement names
 - How resellers get the wire transfer bank details
 - Wire transfer fee ($15) and credit time (5 working days). The old page shows these for the US, Europe, Brazil, China and Sudan, but shows no fee or time for all other countries
