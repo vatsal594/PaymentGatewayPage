@@ -84,7 +84,7 @@ ol.pm-steps{list-style:none;margin:0;padding:0}.pm-step{position:relative}
 @media(max-width:640px){.pm-grid{grid-template-columns:minmax(0,1fr);gap:14px}.pm-feat{padding:26px 24px}.pm-pay{padding:22px}}
 
 /* ---- Mockup note shown when a link to another page is clicked ---- */
-#pmnote{position:fixed;left:50%;bottom:24px;z-index:99999;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 40px);padding:11px 18px;border-radius:10px;background:#171438;color:#fff;font:600 14px var(--wp--preset--font-family--hanken-grotesk);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+#pmnote{position:fixed;left:50%;bottom:92px;z-index:99999;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 40px);padding:11px 18px;border-radius:10px;background:#171438;color:#fff;font:600 14px var(--wp--preset--font-family--hanken-grotesk);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 #pmnote.on{opacity:1;visibility:visible}
 
 /* ---- Logo strip on its own, then a separate section menu ---- */
@@ -130,3 +130,10 @@ ol.pm-steps{list-style:none;margin:0;padding:0}.pm-step{position:relative}
 @media(max-width:1100px){.pm-page .pm-mg{grid-template-columns:repeat(2,minmax(0,1fr))}.pm-mg.n5 .pm-pay:first-child{grid-column:1/-1}}
 @media(max-width:640px){.pm-bankrow,.pm-page .pm-mg{grid-template-columns:minmax(0,1fr);gap:14px}.pm-hb{flex-direction:column}
 .pm-jump a{padding:17px 16px 17px 20px}.pm-jump svg{display:block}.pm-bank,.pm-page .pm-bankrow .pm-check{padding:22px 20px}}
+
+/* ---- Review switch, not part of the real page ---- */
+.pm-page[hidden]{display:none!important}
+#pmbar{position:fixed;left:50%;bottom:20px;z-index:9990;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px;border-radius:14px;background:#171438;box-shadow:0 10px 30px rgba(16,14,43,.28);white-space:nowrap;font:600 14px/1.2 var(--wp--preset--font-family--hanken-grotesk)}
+#pmbar span{padding:0 10px;color:#c9c6e4;font-size:13px}#pmbar button{padding:11px 18px;border:0;border-radius:9px;background:none;color:#fff;font:inherit;cursor:pointer}#pmbar button:hover{background:rgba(255,255,255,.12)}#pmbar button[aria-pressed=true]{background:#fff;color:#4634be}#pmbar button:focus-visible{outline:3px solid #8f82ff!important;outline-offset:2px}
+@media(max-width:480px){#pmbar{bottom:12px}#pmbar span{display:none}#pmbar button{padding:12px 20px}}
+@media print{#pmbar{display:none}}

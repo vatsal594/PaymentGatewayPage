@@ -94,15 +94,18 @@ def body(r):
 <div class="schema-faq wp-block-yoast-faq-block rc-yoast-faq">{''.join(f'<div class="schema-faq-section"><strong class="schema-faq-question" role="button" tabindex="0" aria-expanded="false" aria-controls="fa{n}">{q}</strong><p class="schema-faq-answer" id="fa{n}">{a}</p></div>' for n, (q, a) in enumerate(C.FAQ))}</div></div></section>
 
 <section class="pm-sec dark"><div class="pm-w narrow">{head(C.CTA)}<div class="pm-btns c">{btn('Become a reseller', '/signup')}{btn('See pricing', '/pricing', 'glass')}</div></div></section>'''
-BAR = '<div id="pmnote" role="status"></div>'
+BAR = ('<div id="pmnote" role="status"></div><div id="pmbar" role="group" aria-label="Review: choose a page"><span>Review only</span>'
+       '<button type="button" data-v="in">India page</button><button type="button" data-v="gl">Global page</button></div>')
 
-SHELL = (SRC / 'shell.html').read_text(encoding='utf-8')
-for r, out, title in (('in', 'index.html', 'India'), ('gl', 'global/index.html', 'Global')):
-    s = SHELL
-    for k, v in {'{{CSS}}': '<style id="pm">' + (SRC / 'page.css').read_text(encoding='utf-8') + '</style>', '{{BAR}}': BAR,
-                 '{{BODY}}': f'<div class="entry-content pm-page">{body(r)}</div>', '{{JS}}': '<script>' + (SRC / 'page.js').read_text(encoding='utf-8') + '</script>'}.items():
-        assert s.count(k) == 1, k
-        s = s.replace(k, v)
-    s = s.replace('ResellerClub (mockup)</title>', f'ResellerClub {title} (mockup)</title>')
-    (ROOT / out).parent.mkdir(exist_ok=True)
-    (ROOT / out).write_text(s, encoding='utf-8', newline='\n'); print('built', out, len(s))
+def view(r):
+    """One page. Ids on the Global page get a prefix, because both pages sit in one file for review."""
+    t = body(r)
+    if r == 'gl': t = re.sub(r'(\bid="|href="#|aria-controls=")(?=[a-z])', r'\1gl-', t)
+    return f'<div class="entry-content pm-page" data-view="{r}"{" hidden" if r == "gl" else ""}>{t}</div>'
+
+s = (SRC / 'shell.html').read_text(encoding='utf-8')
+for k, v in {'{{CSS}}': '<style id="pm">' + (SRC / 'page.css').read_text(encoding='utf-8') + '</style>', '{{BAR}}': BAR,
+             '{{BODY}}': view('in') + view('gl'), '{{JS}}': '<script>' + (SRC / 'page.js').read_text(encoding='utf-8') + '</script>'}.items():
+    assert s.count(k) == 1, k
+    s = s.replace(k, v)
+(ROOT / 'index.html').write_text(s, encoding='utf-8', newline='\n'); print('built', len(s))
