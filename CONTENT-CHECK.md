@@ -13,6 +13,10 @@ Rechecked on 30 December 2026, also against the Add Funds page in the India cont
 - Funds have no time limit; what happens when the balance runs out; what Total Receipts are (Program FAQ)
 
 ## Corrected
+- India virtual account number: Billing confirmed it is different for each reseller, so the page sends resellers to Add Funds
+- PayPal outside India: also takes debit and credit cards, as on the old page
+- Pay.pw statement name: no longer shown for the United States, because the old page does not list one there
+- Wire transfer: added the beneficiary and bank addresses
 - PayU statement name: the panel says Direct Web Technology Pvt. Ltd.; the old page still has the previous company name
 - RuPay: the panel offers it through PayU and CCAvenue, and does not list it for Pay.pw
 - UPI and QR code: offered in the panel, missing on the old page
@@ -35,13 +39,11 @@ Rechecked on 30 December 2026, also against the Add Funds page in the India cont
 - PayPal "activated within 4 hours" from the Program FAQ: needs checking first
 
 ## To confirm before launch
-- Wire bank details: account number, ACH and SWIFT
-- India virtual account number: it appears to be created for each reseller. If so, it cannot go on the page
+- Wire bank details: Billing confirmed they are correct (30 December 2026). Still to confirm: can the account number, ACH and SWIFT be shown publicly? They are hidden in this draft
 - Fees for UPI, RuPay and QR code payments: the panel lists the options but no separate fee
 - PayU statement name and RuPay on Pay.pw, because the old page and the panel differ
 - WebMoney in Sudan: the old page leaves it out there
-- All methods, fees and statement names
-- How resellers get the wire transfer bank details
+- India fees and statement names (they match the control panel). Billing confirmed on 30 December 2026 that the old Global page is correct
 - Wire transfer fee ($15) and credit time (5 working days). The old page shows the bank details for every country outside India, but the fee and time only for the US, Europe, Brazil, China and Sudan
 - Credit card fee in India: the Program FAQ says 2.2%, but the Payment Methods page lists 2.2% (CCAvenue), 2.5% (PayU) and 2.7% + ₹6 (Pay.pw)
 - Whether Pay.pw has its own statement name in the United States. The old page does not list one

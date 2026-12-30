@@ -31,11 +31,11 @@ METHODS = {
         ('PayU', 'India', [('Netbanking', '1.95%'), ('Debit card', '1.95%'), ('Credit card', '2.5%')], [], 'UPI and RuPay debit cards are also accepted.' + Q, [('', 'Direct Web Technology Pvt. Ltd. or payu.in/resellerclub')]),
         ('CCAvenue', 'India', [('Netbanking', '2%'), ('Debit card', '2%'), ('Credit card', '2.2%')], [], 'UPI, RuPay debit cards and QR code are also accepted.' + Q, [('', 'www.ccavenue.com/resellerclub')]),
         ('Pay.pw', 'All countries', [('India', '2.7% + ₹6'), ('Other countries', '2.7% + 10¢')], _CARDS, 'Debit or credit card.', [('India', 'RAZ*ResellerClub.com')]),
-        ('PayPal', 'All countries, limited in India', [('India, only for clients outside India', '6% + 25¢'), ('United States', '1.9% + 25¢'), ('Other countries', '2.9% + 25¢')], [], '', [('India', 'PAYPAL *EIGIndia')]),
+        ('PayPal', 'All countries, limited in India', [('India, non-Indian clients only', '6% + 25¢'), ('United States', '1.9% + 25¢'), ('Other countries', '2.9% + 25¢')], [], '', [('India', 'PAYPAL *EIGIndia')]),
     ],
     'gl': [
-        ('Pay.pw', 'All countries', [('Outside India', '2.7% + 10¢'), ('India', '2.7% + ₹6')], _CARDS, 'Debit or credit card.', [('', 'EIG*ResellerClub')]),
-        ('PayPal', 'All countries, limited in India', [('United States', '1.9% + 25¢'), ('Other countries', '2.9% + 25¢'), ('India, only for clients outside India', '6% + 25¢')], [], '',
+        ('Pay.pw', 'All countries', [('Outside India', '2.7% + 10¢'), ('India', '2.7% + ₹6')], _CARDS, 'Debit or credit card.', [('Outside the United States', 'EIG*ResellerClub')]),
+        ('PayPal', 'All countries, limited in India', [('United States', '1.9% + 25¢'), ('Other countries', '2.9% + 25¢'), ('India, non-Indian clients only', '6% + 25¢')], _CARDS, 'Debit or credit card, or PayPal account balance.',
          [('United States', 'PAYPAL NewFoldResellerClub or PAYPAL *PDR Solutions US LLC'), ('Other countries', 'PAYPAL *PDR Solutions US LLC')]),
         ('WebMoney', 'Outside India and Sudan', [('Online wallet', '2.15% + $0.035')], [], '', []),
     ],
@@ -45,7 +45,7 @@ _CHINA_BRAZIL = [('Alipay', 'China', [('Transaction fee', '1.8% + $0.035')], [],
 # Smaller cards for methods that only work somewhere else: title, line under it, cards
 MORE = {
     'in': ('Available in other countries', '', [
-        ('Wire transfer', 'All countries except India', [('Transaction fee', '$15')], [], '', []),
+        ('Wire transfer', 'All countries except India', [('Wire transfer fee', '$15')], [], '', []),
         ('WebMoney', 'Outside India and Sudan', [('Online wallet', '2.15% + $0.035')], [], '', [])] + _CHINA_BRAZIL),
     'gl': ('Available in selected countries', 'GST applies to transaction fees in India.', [
         ('IMPS, RTGS or NEFT', 'India', [('Bank transfer', '0.02%')], [], '', []),
@@ -72,11 +72,14 @@ BANK_GL = {
         ('ticket', 'Raise a billing ticket', f'<a href="{HELP}">Sign in to our helpdesk</a> and send us your transfer details.'),
         ('wallet', 'Use your balance', 'We confirm the transfer and credit your account within 5 working days.' + Q),
     ],
-    # Account number, ACH and SWIFT stay out of the mockup until Billing confirms them
+    # Billing confirmed all of these on 30 December 2026. The three numbers stay out of this public draft
+    # until Billing also says they can be shown publicly
     'bank_title': 'Our bank details',
-    'bank': [('Currency', 'US dollars (USD)'), ('Beneficiary name', 'PDR Solutions US LLC'), ('Bank name', 'Wells Fargo Bank, N.A.'),
+    'bank': [('Currency', 'US dollars (USD)'), ('Beneficiary name', 'PDR Solutions US LLC'),
+             ('Beneficiary address', '5335 Gate PKWY Suite 100, Jacksonville, <span style="white-space:nowrap">FL 32256-3071</span>'), ('Bank name', 'Wells Fargo Bank, N.A.'),
+             ('Bank address', '420 Montgomery Street, San Francisco, CA 94104, United States of America'),
              ('Account number', None), ('ACH number', None), ('SWIFT code', None)],
-    'bank_wait': 'Added once Billing confirms',
+    'bank_wait': 'Hidden in this draft',
     'list_title': 'What to include in your ticket',
     'list': ['Reseller username', 'Company name', 'Date of transfer', 'Originating bank', 'Amount transferred', 'Your bank account number'],
 }
