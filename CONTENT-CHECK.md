@@ -13,6 +13,7 @@ Rechecked on 30 December 2026, also against the Add Funds page in the India cont
 - Funds have no time limit; what happens when the balance runs out; what Total Receipts are (Program FAQ)
 
 ## Corrected
+- Wire transfer time: 2–5 working days. The old page says within 5. Billing confirmed the new time, and that the $15 fee applies to all countries outside India (30 December 2026)
 - India virtual account number: Billing confirmed it is different for each reseller, so the page sends resellers to Add Funds
 - PayPal outside India: also takes debit and credit cards, as on the old page
 - Pay.pw statement name: no longer shown for the United States, because the old page does not list one there
@@ -43,7 +44,6 @@ Rechecked on 30 December 2026, also against the Add Funds page in the India cont
 - PayU statement name and RuPay on Pay.pw, because the old page and the panel differ
 - WebMoney in Sudan: the old page leaves it out there
 - India fees and statement names (they match the control panel). Billing confirmed on 30 December 2026 that the old Global page is correct
-- Wire transfer fee ($15) and credit time (5 working days). The old page shows the bank details for every country outside India, but the fee and time only for the US, Europe, Brazil, China and Sudan
 - Credit card fee in India: the Program FAQ says 2.2%, but the Payment Methods page lists 2.2% (CCAvenue), 2.5% (PayU) and 2.7% + ₹6 (Pay.pw)
 - Whether Pay.pw has its own statement name in the United States. The old page does not list one
 - Program FAQ facts: fee deduction, no time limit, Pending Execution

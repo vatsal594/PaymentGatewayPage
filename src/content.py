@@ -21,7 +21,7 @@ FEATURE = {
     'in': {'where': 'India', 'tag': 'Lowest fee', 'title': 'IMPS, RTGS or NEFT', 'fee': '0.02%', 'fee_note': 'per transaction (+ 18% GST)',
            'points': ['Pay from your banking app', 'No ticket needed for a receipt', 'IMPS works 24 hours a day, 365 days a year', 'Refunds go back to the same account'], 'link': 'See how it works', 'to': '#bank-transfer'},
     'gl': {'where': 'All countries except India', 'tag': '', 'title': 'Wire transfer', 'fee': '$15', 'fee_note': 'per transfer',
-           'points': ['Pay in US dollars from your bank', 'Raise a billing ticket after you pay', 'Credited within 5 working days' + Q], 'link': 'See how it works', 'to': '#bank-transfer'},
+           'points': ['Pay in US dollars from your bank', 'Raise a billing ticket after you pay', 'Credited in 2–5 working days'], 'link': 'See how it works', 'to': '#bank-transfer'},
 }
 
 # name, where it is available, [(country or way of paying, fee)], card logos, note, [(country, name on statement)]
@@ -68,9 +68,9 @@ BANK_GL = {
     'lead': 'Send US dollars from your bank to our bank account.',
     'steps': [
         ('bank', 'Copy our bank details', 'Use the bank details shown below.'),
-        ('send', 'Send the wire', 'Pay in US dollars. A $15 wire transfer fee applies.' + Q),
+        ('send', 'Send the wire', 'Pay in US dollars. A $15 wire transfer fee applies.'),
         ('ticket', 'Raise a billing ticket', f'<a href="{HELP}">Sign in to our helpdesk</a> and send us your transfer details.'),
-        ('wallet', 'Use your balance', 'We confirm the transfer and credit your account within 5 working days.' + Q),
+        ('wallet', 'Use your balance', 'We confirm the transfer and credit your account in 2–5 working days.'),
     ],
     # Billing confirmed all of these on 30 December 2026. They are also public on the old Global page
     'bank_title': 'Our bank details',

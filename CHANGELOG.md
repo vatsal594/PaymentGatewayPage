@@ -1,6 +1,7 @@
 # Changelog
 
 ## 30 December 2026
+- Wire transfer time is now 2–5 working days, confirmed by Billing.
 - Global page: account number, ACH and SWIFT are now shown, as on the old page.
 - Strict check against the old site: fixed PayPal cards and wording, the Pay.pw statement name and the wire bank addresses.
 - **Split into an India page and a Global page.** Each shows only its own bank transfer steps, as on the old site. Methods from other countries are listed in a separate group. One link holds both, with a review switch at the top.
