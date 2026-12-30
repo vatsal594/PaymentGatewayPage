@@ -1,6 +1,7 @@
 # Changelog
 
 ## 30 December 2026
+- **Split into an India page and a Global page.** Each shows only its own bank transfer steps, as on the old site. Methods from other countries are listed in a separate group.
 - Checked the India details against the control panel and corrected the PayU statement name, RuPay, UPI, QR code and GST.
 - India bank transfer steps follow the old page wording again.
 - Removed the extra contact button. The help button opens the helpdesk sign-in, as on the old page.

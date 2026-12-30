@@ -59,46 +59,50 @@ def logos(names, rep):
 def bub(c, i, t, s): return f'<div class="pm-b {c}"><span class="pm-bi">{ic(i, 18)}</span><span><strong>{t}</strong><small>{s}</small></span></div>'
 H, W = C.HERO, C.WITHDRAW
 hero_img = data(ROOT / 'images' / f'payment-hero-{HERO_IMAGE}-1024x768.webp', 'webp')
-BODY = f'''
+def body(r):
+    B = C.BANK_IN if r == 'in' else C.BANK_GL
+    more = C.MORE[r]
+    b1, b2 = H['bubbles'][r]
+    return f'''
 <section class="pm-sec pm-hero"><div class="pm-w pm-two"><div>
 <p class="pm-eye">{H['eyebrow']}</p><h1>{H['title']}</h1>
-<p class="pm-lead">{H['lead']}</p>
+<p class="pm-lead">{H['lead'][r]}</p>
 <div class="pm-btns">{btn('Sign in to add funds', '/login')}{btn('Become a reseller', '/signup', 'ghost')}</div>
 <div class="pm-ticks">{''.join(f'<span>{ic(i, 16)} {t}</span>' for i, t in H['ticks'])}</div>
 </div><div class="pm-himg" data-o="{HERO_IMAGE}" aria-hidden="true"><img width="1024" height="768" alt="" src="{hero_img}">
-{bub('b1', 'card', 'Cards', 'Visa, Mastercard, RuPay')}{bub('b2', 'bank', 'Bank transfer', 'In India and worldwide')}{bub('b3', 'check', 'Funds added', 'Ready to use')}</div></div></section>
+{bub('b1', *b1)}{bub('b2', *b2)}{bub('b3', 'check', 'Funds added', 'Ready to use')}</div></div></section>
 
-<section class="pm-logos"><div class="pm-w"><p class="pm-lbl">{C.LOGO_LINE}</p>{logos(C.LOGOS, 1)}</div></section>
-<nav class="pm-jump" aria-label="On this page"><div class="pm-w"><a href="#methods">{ic('card')}<span>Methods and fees</span></a><a href="#bank-transfer">{ic('bank')}<span>Bank transfer</span></a><a href="#wire-transfer">{ic('send')}<span>Wire transfer</span></a><a href="#withdraw">{ic('undo')}<span>Withdraw funds</span></a><a href="#faq">{ic('info')}<span>FAQ</span></a></div></nav>
+<section class="pm-logos"><div class="pm-w"><p class="pm-lbl">{C.LOGO_LINE}</p>{logos(C.LOGOS[r], 1)}</div></section>
+<nav class="pm-jump" aria-label="On this page"><div class="pm-w"><a href="#methods">{ic('card')}<span>Methods and fees</span></a><a href="#bank-transfer">{ic('bank')}<span>{B['eyebrow']}</span></a><a href="#withdraw">{ic('undo')}<span>Withdraw funds</span></a><a href="#faq">{ic('info')}<span>FAQ</span></a></div></nav>
 
 <section class="pm-sec grey" id="methods"><div class="pm-w">
-{head({'eyebrow': 'Methods and fees', 'title': 'Choose how you pay, and see what it costs.', 'lead': C.FEES_LEAD})}
-<div class="pm-feats">{''.join(feature(f) for f in C.FEATURES)}</div>
-<div class="pm-grid">{''.join(card(*m) for m in C.METHODS)}</div>
+{head({'eyebrow': 'Methods and fees', 'title': 'Choose how you pay, and see what it costs.', 'lead': C.FEES_LEAD[r]})}
+<div class="pm-fees">{feature(C.FEATURE[r])}<div class="pm-grid n{len(C.METHODS[r])}">{''.join(card(*m) for m in C.METHODS[r])}</div></div>
+<div class="pm-more"><h3 class="pm-mh">{more[0]}</h3>{f'<p class="pm-ml">{more[1]}</p>' if more[1] else ''}<div class="pm-mg n{len(more[2])}">{''.join(card(*m) for m in more[2])}</div></div>
 </div></section>
 
 <section class="pm-sec" id="bank-transfer"><div class="pm-w">
-{head(C.BANK_IN)}{steps(C.BANK_IN['steps'])}
+{head(B)}{steps(B['steps'])}{bank(B) if 'bank' in B else ''}{help_bar(C.HELP_BAR)}
 </div></section>
 
-<section class="pm-sec grey" id="wire-transfer"><div class="pm-w">
-{head(C.BANK_GL)}{steps(C.BANK_GL['steps'])}{bank(C.BANK_GL)}{help_bar(C.HELP_BAR)}
-</div></section>
-
-<section class="pm-sec" id="withdraw"><div class="pm-w pm-two top"><div>
+<section class="pm-sec grey" id="withdraw"><div class="pm-w pm-two top"><div>
 <p class="pm-eye">{W['eyebrow']}</p><h2>{W['title']}</h2><p class="pm-lead">{W['lead']}</p>
 <div class="pm-info"><span>{ic('info', 20)}</span><div><h3>{W['note_title']}</h3><ul>{''.join(f'<li>{x}</li>' for x in W['note'])}</ul></div></div></div>
 <ol class="pm-list">{''.join(f'<li><span class="pm-n" aria-hidden="true">{n}</span><div><h3>{h}</h3><p>{p}</p></div></li>' for n, (h, p) in enumerate(W['steps'], 1))}</ol></div></section>
 
-<section class="pm-sec grey" id="faq"><div class="pm-w narrow">{head({'eyebrow': 'FAQ', 'title': 'Frequently asked questions.'})}
+<section class="pm-sec" id="faq"><div class="pm-w narrow">{head({'eyebrow': 'FAQ', 'title': 'Frequently asked questions.'})}
 <div class="schema-faq wp-block-yoast-faq-block rc-yoast-faq">{''.join(f'<div class="schema-faq-section"><strong class="schema-faq-question" role="button" tabindex="0" aria-expanded="false" aria-controls="fa{n}">{q}</strong><p class="schema-faq-answer" id="fa{n}">{a}</p></div>' for n, (q, a) in enumerate(C.FAQ))}</div></div></section>
 
 <section class="pm-sec dark"><div class="pm-w narrow">{head(C.CTA)}<div class="pm-btns c">{btn('Become a reseller', '/signup')}{btn('See pricing', '/pricing', 'glass')}</div></div></section>'''
 BAR = '<div id="pmnote" role="status"></div>'
 
-s = (SRC / 'shell.html').read_text(encoding='utf-8')
-for k, v in {'{{CSS}}': '<style id="pm">' + (SRC / 'page.css').read_text(encoding='utf-8') + '</style>', '{{BAR}}': BAR,
-             '{{BODY}}': f'<div class="entry-content pm-page">{BODY}</div>', '{{JS}}': '<script>' + (SRC / 'page.js').read_text(encoding='utf-8') + '</script>'}.items():
-    assert s.count(k) == 1, k
-    s = s.replace(k, v)
-(ROOT / 'index.html').write_text(s, encoding='utf-8', newline='\n'); print('built', len(s))
+SHELL = (SRC / 'shell.html').read_text(encoding='utf-8')
+for r, out, title in (('in', 'index.html', 'India'), ('gl', 'global/index.html', 'Global')):
+    s = SHELL
+    for k, v in {'{{CSS}}': '<style id="pm">' + (SRC / 'page.css').read_text(encoding='utf-8') + '</style>', '{{BAR}}': BAR,
+                 '{{BODY}}': f'<div class="entry-content pm-page">{body(r)}</div>', '{{JS}}': '<script>' + (SRC / 'page.js').read_text(encoding='utf-8') + '</script>'}.items():
+        assert s.count(k) == 1, k
+        s = s.replace(k, v)
+    s = s.replace('ResellerClub (mockup)</title>', f'ResellerClub {title} (mockup)</title>')
+    (ROOT / out).parent.mkdir(exist_ok=True)
+    (ROOT / out).write_text(s, encoding='utf-8', newline='\n'); print('built', out, len(s))
