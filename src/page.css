@@ -133,7 +133,8 @@ ol.pm-steps{list-style:none;margin:0;padding:0}.pm-step{position:relative}
 
 /* ---- Review switch, not part of the real page ---- */
 .pm-page[hidden]{display:none!important}
-#pmbar{display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 16px;background:#171438;font:600 14px/1.2 var(--wp--preset--font-family--hanken-grotesk)}
+#pmbar{position:sticky;top:0;z-index:95;box-sizing:border-box;height:46px;display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 16px;background:#171438;font:600 14px/1.2 var(--wp--preset--font-family--hanken-grotesk)}
 #pmbar span{padding:0 10px;color:#c9c6e4;font-size:13px}#pmbar button{padding:8px 16px;border:0;border-radius:8px;background:none;color:#fff;font:inherit;cursor:pointer}#pmbar button:hover{background:rgba(255,255,255,.12)}#pmbar button[aria-pressed=true]{background:#fff;color:#4634be}#pmbar button:focus-visible{outline:3px solid #8f82ff!important;outline-offset:2px}
-@media(max-width:480px){#pmbar button{padding:10px 14px}#pmbar span{padding:0 6px 0 0}}
+@media(max-width:480px){#pmbar button{padding:9px 14px}#pmbar span{padding:0 6px 0 0}}
+#pmbar~* header.wp-block-template-part,#pmbar~header.wp-block-template-part{top:46px!important}.pm-page .pm-sec[id]{scroll-margin-top:142px}
 @media print{#pmbar{display:none}}
