@@ -2,7 +2,7 @@
 
 Design mockup only. This is not the live page, and fees may change before launch.
 
-Open `index.html` in any browser. The switch at the bottom changes between the India page and the Global page. It is only for review and will not be on the real site. Add `#global` to the address to open the Global page first.
+Open `index.html` in any browser. The switch at the top changes between the India page and the Global page. It is only for review and will not be on the real site. Add `#global` to the address to open the Global page first.
 
 To see the details still to be confirmed, add `#confirm` to the end of the address.
 
