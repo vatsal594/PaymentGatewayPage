@@ -23,7 +23,7 @@ Rechecked on 30 December 2026, also against the Add Funds page in the India cont
 - GST: the panel says it applies to transaction fees in general, not only bank transfers
 - Bank transfer in India: steps now follow the old page wording, and say where the number is in the panel (Add Funds)
 - Bank transfer in India: the old page says "our" virtual account number, so the page no longer calls it the reseller's own account
-- Wire transfer: bank details are now shown on the page, with unconfirmed numbers left blank
+- Wire transfer: full bank details are now shown on the Global page. Billing confirmed them on 30 December 2026, and they are the same as on the old Global page
 - WebMoney: removed "Shown at checkout"; the old page gives no statement name
 - Removed "Every way to pay", because some countries have extra methods
 - FAQ: removed an unsupported explanation about gateway partner names
@@ -33,13 +33,12 @@ Rechecked on 30 December 2026, also against the Add Funds page in the India cont
 - Page description and preview tags: removed leftovers from the SSL page
 
 ## Left out on purpose
-- Full bank account details
+- India virtual account number, because it is different for each reseller
 - Visa offer link: it leads to an old G Suite promotion
 - Alipay and WebMoney logos on India: the old page shows them but gives no details
 - PayPal "activated within 4 hours" from the Program FAQ: needs checking first
 
 ## To confirm before launch
-- Wire bank details: Billing confirmed they are correct (30 December 2026). Still to confirm: can the account number, ACH and SWIFT be shown publicly? They are hidden in this draft
 - Fees for UPI, RuPay and QR code payments: the panel lists the options but no separate fee
 - PayU statement name and RuPay on Pay.pw, because the old page and the panel differ
 - WebMoney in Sudan: the old page leaves it out there

@@ -72,14 +72,12 @@ BANK_GL = {
         ('ticket', 'Raise a billing ticket', f'<a href="{HELP}">Sign in to our helpdesk</a> and send us your transfer details.'),
         ('wallet', 'Use your balance', 'We confirm the transfer and credit your account within 5 working days.' + Q),
     ],
-    # Billing confirmed all of these on 30 December 2026. The three numbers stay out of this public draft
-    # until Billing also says they can be shown publicly
+    # Billing confirmed all of these on 30 December 2026. They are also public on the old Global page
     'bank_title': 'Our bank details',
     'bank': [('Currency', 'US dollars (USD)'), ('Beneficiary name', 'PDR Solutions US LLC'),
              ('Beneficiary address', '5335 Gate PKWY Suite 100, Jacksonville, <span style="white-space:nowrap">FL 32256-3071</span>'), ('Bank name', 'Wells Fargo Bank, N.A.'),
              ('Bank address', '420 Montgomery Street, San Francisco, CA 94104, United States of America'),
-             ('Account number', None), ('ACH number', None), ('SWIFT code', None)],
-    'bank_wait': 'Hidden in this draft',
+             ('Account number', '4888898145'), ('ACH number', '121000248'), ('SWIFT code', 'WFBIUS6SXXX')],
     'list_title': 'What to include in your ticket',
     'list': ['Reseller username', 'Company name', 'Date of transfer', 'Originating bank', 'Amount transferred', 'Your bank account number'],
 }

@@ -48,7 +48,7 @@ def card(name, place, fees, brands, note, stmt):
     foot = '<div class="pm-stmt"><p>On your statement</p>' + ''.join(f'<p>{"<span>" + k + ":</span> " if k else ""}{v}</p>' for k, v in stmt) + C.Q + '</div>' if stmt else ''
     return f'<article class="pm-pay"><h3>{top}</h3>{where(place)}<dl>{rows}</dl>{mini}{note}{foot}</article>'
 def bank(d):
-    rows = ''.join(f'<div><dt>{k}</dt><dd{"" if v else " class=wait"}>{v or d["bank_wait"]}</dd></div>' for k, v in d['bank'])
+    rows = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in d['bank'])
     return (f'<div class="pm-bankrow"><div class="pm-bank"><h3>{d["bank_title"]}</h3><dl>{rows}</dl></div><div class="pm-check"><h3>{d["list_title"]}</h3><ul>'
             + ''.join(f'<li>{ic("check", 16)}{x}</li>' for x in d['list']) + '</ul></div></div>')
 
