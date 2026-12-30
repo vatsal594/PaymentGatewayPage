@@ -29,7 +29,7 @@ def head(d): return f'<div class="pm-head"><p class="pm-eye">{d["eyebrow"]}</p><
 
 def steps(l):
     return '<ol class="pm-steps">' + ''.join(f'<li class="pm-step"><span class="pm-si">{ic(i, 24)}</span><span class="pm-sn">Step {n}</span><h3>{h}</h3><p>{p}</p></li>' for n, (i, h, p) in enumerate(l, 1)) + '</ol>'
-def help_bar(h): return f'<div class="pm-help"><span class="pm-hi">{ic("chat", 24)}</span><div><h3>{h[0]}</h3><p>{h[1]}</p></div><div class="pm-hb"><a class="pm-btn" href="{C.HELP}">{h[2]}{ic("arrow", 18)}</a><a class="pm-btn ghost" href="{C.CONTACT}">{h[3]}</a></div></div>'
+def help_bar(h): return f'<div class="pm-help"><span class="pm-hi">{ic("chat", 24)}</span><div><h3>{h[0]}</h3><p>{h[1]}</p></div><div class="pm-hb"><a class="pm-btn" href="{C.HELP}">{h[2]}{ic("arrow", 18)}</a></div></div>'
 
 LG = {'Alipay': ('w_alipay.svg', 'svg+xml', 30), 'Ebanx': ('o_ebanx.png', 'png', 30), 'UMPay': ('o_umpay.png', 'png', 34), 'Visa': ('w_visa.svg', 'svg+xml', 24), 'Mastercard': ('w_mc.svg', 'svg+xml', 42), 'American Express': ('w_amex.svg', 'svg+xml', 42), 'Discover': ('w_disc.svg', 'svg+xml', 20), 'RuPay': ('w_rupay.svg', 'svg+xml', 26), 'PayPal': ('w_paypal.svg', 'svg+xml', 28), 'PayU': ('o_payu.png', 'png', 28), 'CCAvenue': ('o_cca.jpg', 'jpeg', 42), 'WebMoney': ('o_wm.png', 'png', 28), 'Pay.pw': ('o_paypw.png', 'png', 28)}
 CARD = {'Alipay': ('w_alipay.svg', 'svg+xml', 26), 'Ebanx': ('o_ebanx.png', 'png', 27), 'UMPay': ('o_umpay.png', 'png', 30), 'PayU': ('card_payu.png', 'png', 24), 'CCAvenue': ('card_ccavenue.png', 'png', 24), 'Pay.pw': ('card_paypw.png', 'png', 27), 'PayPal': ('w_paypal.svg', 'svg+xml', 27), 'WebMoney': ('card_webmoney.png', 'png', 27)}

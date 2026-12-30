@@ -1,6 +1,7 @@
 # Content check against the old pages
 
 Checked on 28 December 2026 against the India and Global Payment Methods pages and the India Program FAQ.
+Rechecked on 30 December 2026, also against the Add Funds page in the India control panel. Where the panel and the old page differ, the page follows the panel.
 
 ## Added because it was missing
 - PayU: the company name that can appear on a statement
@@ -12,6 +13,11 @@ Checked on 28 December 2026 against the India and Global Payment Methods pages a
 - Funds have no time limit; what happens when the balance runs out; what Total Receipts are (Program FAQ)
 
 ## Corrected
+- PayU statement name: the panel says Direct Web Technology Pvt. Ltd.; the old page still has the previous company name
+- RuPay: the panel offers it through PayU and CCAvenue, and does not list it for Pay.pw
+- UPI and QR code: offered in the panel, missing on the old page
+- GST: the panel says it applies to transaction fees in general, not only bank transfers
+- Bank transfer in India: steps now follow the old page wording, and say where the number is in the panel (Add Funds)
 - Bank transfer in India: the old page says "our" virtual account number, so the page no longer calls it the reseller's own account
 - Wire transfer: bank details are now shown on the page, with unconfirmed numbers left blank
 - WebMoney: removed "Shown at checkout"; the old page gives no statement name
@@ -29,12 +35,14 @@ Checked on 28 December 2026 against the India and Global Payment Methods pages a
 - PayPal "activated within 4 hours" from the Program FAQ: needs checking first
 
 ## To confirm before launch
-- Wire bank details: account number, ACH and SWIFT, and which beneficiary address is right (the old pages show two)
-- India virtual account number: same for everyone, or different for each reseller? It can only go on the page if it is the same for everyone
+- Wire bank details: account number, ACH and SWIFT
+- India virtual account number: it appears to be created for each reseller. If so, it cannot go on the page
+- Fees for UPI, RuPay and QR code payments: the panel lists the options but no separate fee
+- PayU statement name and RuPay on Pay.pw, because the old page and the panel differ
 - WebMoney in Sudan: the old page leaves it out there
 - All methods, fees and statement names
 - How resellers get the wire transfer bank details
-- Wire transfer fee ($15) and credit time (5 working days). The old page shows these for the US, Europe, Brazil, China and Sudan, but shows no fee or time for all other countries
+- Wire transfer fee ($15) and credit time (5 working days). The old page shows the bank details for every country outside India, but the fee and time only for the US, Europe, Brazil, China and Sudan
 - Credit card fee in India: the Program FAQ says 2.2%, but the Payment Methods page lists 2.2% (CCAvenue), 2.5% (PayU) and 2.7% + ₹6 (Pay.pw)
 - Whether Pay.pw has its own statement name in the United States. The old page does not list one
 - Program FAQ facts: fee deduction, no time limit, Pending Execution
